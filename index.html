@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cairo:wght@400;600;700&display=swap');
 
     :root {
       --bg-base: #0B0B0F;
@@ -24,6 +24,11 @@
                   #0B0B0F;
       color: #F4F6FB;
       min-height: 100vh;
+    }
+
+    .arabic-text {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      line-height: 1.9;
     }
 
     .glass-card {
@@ -62,6 +67,7 @@
           <a href="#about" class="hover:text-[#1E6BFF] transition">À propos</a>
           <a href="#skills" class="hover:text-[#1E6BFF] transition">Compétences</a>
           <a href="#experience" class="hover:text-[#1E6BFF] transition">Expérience</a>
+          <a href="#projects" class="hover:text-[#1E6BFF] transition">Projets</a>
           <a href="#education" class="hover:text-[#1E6BFF] transition">Formation</a>
           <a href="#languages" class="hover:text-[#1E6BFF] transition">Langues</a>
           <a href="#contact" class="hover:text-[#1E6BFF] transition">Contact</a>
@@ -86,6 +92,7 @@
         <a href="#about" class="block py-1.5 px-2 rounded hover:bg-[#1E6BFF]/15">À propos</a>
         <a href="#skills" class="block py-1.5 px-2 rounded hover:bg-[#1E6BFF]/15">Compétences</a>
         <a href="#experience" class="block py-1.5 px-2 rounded hover:bg-[#1E6BFF]/15">Expérience</a>
+        <a href="#projects" class="block py-1.5 px-2 rounded hover:bg-[#1E6BFF]/15">Projets</a>
         <a href="#education" class="block py-1.5 px-2 rounded hover:bg-[#1E6BFF]/15">Formation</a>
         <a href="#languages" class="block py-1.5 px-2 rounded hover:bg-[#1E6BFF]/15">Langues</a>
         <a href="#contact" class="block py-1.5 px-2 rounded hover:bg-[#1E6BFF]/15">Contact</a>
@@ -331,6 +338,114 @@
       </div>
     </section>
 
+    <!-- ===== PROJETS & DOCUMENTATION ===== -->
+    <section id="projects" class="py-16 border-t border-[#1E6BFF]/25">
+      <div class="text-center mb-12">
+        <span class="font-semibold text-sm tracking-widest uppercase" style="color: #1E6BFF;">
+          <i class="fas fa-folder-open mr-2"></i> Projets &amp; Documentation
+        </span>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2 text-white">Mise en service d’un NAS Synology DS223</h2>
+        <p class="text-[#C2CADB] mt-3 max-w-2xl mx-auto">
+          Documentation illustrée, étape par étape, de l’installation d’un serveur de stockage réseau.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- Carte française -->
+        <div class="glass-card rounded-2xl p-6 hover-lift flex flex-col">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="p-2.5 rounded-xl" style="background: rgba(224, 18, 47, 0.16); color: #E0122F;">
+              <i class="fas fa-file-pdf text-xl"></i>
+            </span>
+            <div>
+              <h3 class="font-bold text-lg text-white">Installation et configuration d’un Synology DS223</h3>
+              <p class="text-xs text-[#C2CADB]">PDF · 29 pages · captures d’écran de chaque étape</p>
+            </div>
+          </div>
+
+          <p class="text-sm text-[#D6DDF0] leading-relaxed">
+            Mise en service d’un NAS Synology DS223 à 2 baies équipé de deux disques Seagate IronWolf 4 To, du déballage jusqu’à une interface DSM opérationnelle.
+          </p>
+
+          <ul class="mt-4 space-y-2.5 text-sm text-[#D6DDF0]">
+            <li class="flex items-start gap-2">
+              <i class="fas fa-check-circle mt-0.5" style="color: #1E6BFF;"></i>
+              <span>Découverte du NAS sur le réseau (Synology Assistant, Web Assistant)</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fas fa-check-circle mt-0.5" style="color: #1E6BFF;"></i>
+              <span>Installation de DSM 7.4 avec confirmation de l’effacement des disques</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fas fa-check-circle mt-0.5" style="color: #1E6BFF;"></i>
+              <span>Compte administrateur, mot de passe fort et mises à jour automatiques</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fas fa-check-circle mt-0.5" style="color: #1E6BFF;"></i>
+              <span>Groupe de stockage RAID 1 et volume Btrfs (≈ 3,6 To utilisables)</span>
+            </li>
+          </ul>
+
+          <div class="mt-4 flex flex-wrap gap-2 text-xs text-white">
+            <span class="px-3 py-1 rounded-full" style="background: rgba(30, 107, 255, 0.14); border: 1px solid rgba(30, 107, 255, 0.35);">Synology DS223</span>
+            <span class="px-3 py-1 rounded-full" style="background: rgba(224, 18, 47, 0.14); border: 1px solid rgba(224, 18, 47, 0.35);">DSM 7.4</span>
+            <span class="px-3 py-1 rounded-full" style="background: rgba(30, 107, 255, 0.14); border: 1px solid rgba(30, 107, 255, 0.35);">RAID 1</span>
+            <span class="px-3 py-1 rounded-full" style="background: rgba(224, 18, 47, 0.14); border: 1px solid rgba(224, 18, 47, 0.35);">Btrfs</span>
+          </div>
+
+          <div class="mt-auto pt-6 flex flex-wrap gap-3 text-sm">
+            <a href="Installation_Synology_DS223.pdf" target="_blank" rel="noopener noreferrer"
+               class="font-semibold px-5 py-3 rounded-xl transition flex items-center gap-2"
+               style="background: #E0122F; color: #ffffff;">
+              <i class="fas fa-up-right-from-square"></i> Consulter le PDF
+            </a>
+            <a href="Installation_Synology_DS223.pdf" download
+               class="font-medium px-5 py-3 rounded-xl transition flex items-center gap-2 text-white"
+               style="background: rgba(30, 107, 255, 0.16); border: 1px solid rgba(30, 107, 255, 0.45);">
+              <i class="fas fa-download" style="color: #1E6BFF;"></i> Télécharger
+            </a>
+            <button id="pdfToggleBtn" type="button" aria-expanded="false" aria-controls="pdfPreviewWrap"
+                    class="font-medium px-5 py-3 rounded-xl transition flex items-center gap-2 text-white"
+                    style="background: #0B0B0F; border: 1px solid rgba(30, 107, 255, 0.45);">
+              <i class="fas fa-eye" style="color: #1E6BFF;"></i> <span id="pdfToggleLabel">Aperçu intégré</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Carte arabe -->
+        <div class="glass-card rounded-2xl p-6 hover-lift" style="border-right: 3px solid #E0122F;">
+          <div class="flex items-center justify-between gap-3 mb-1">
+            <h3 class="font-bold text-lg text-white flex items-center gap-2">
+              <i class="fas fa-language" style="color: #E0122F;"></i> Explication en arabe
+            </h3>
+            <span lang="ar" dir="rtl" class="arabic-text text-xs px-3 py-1 rounded-full font-medium"
+                  style="background: rgba(224, 18, 47, 0.16); color: #E0122F;">شرح بالعربية</span>
+          </div>
+          <p class="text-xs text-[#C2CADB] mb-4">Version arabe de la présentation du projet, pour les lecteurs arabophones.</p>
+
+          <div lang="ar" dir="rtl" class="arabic-text space-y-4 text-[15px] text-[#D6DDF0]">
+            <p>فـإطار هندسة الشبكات وإدارة الأنظمة (Network &amp; Systems Administration)، كتلعب أنظمة التخزين الشبكي (NAS) دور مهم فـحماية البيانات وإدارة النسخ الاحتياطي (Backup)، ومشاركة الملفات فـبيئة العمل بأعلى مستويات الأمان والكفاءة.</p>
+            <p>غدي نبارطاجي معكم توثيق سريع لمراحل تهيئة وإعداد جهاز DS223 وتثبيت نظام التشغيل ديالو DiskStation Manager (DSM) من البداية.</p>
+            <p>العملية بدات أولاً بمرحلة الاكتشاف عبر أداة Synology Assistant باش نسكانيو الريزو (Network) ونحددو عنوان الـ IP ديال السيرفر الجديد لي كان طالع فالحالة ديالو «غير مثبت» (Non installé)، ومن بعد انتقلنا للمتصفح عبر (Web Assistant) باش يبدا معالج الإعداد وتحميل آخر نسخة مستقرة من نظام الـ DSM نيشان من السيرفرات ديال Synology.</p>
+            <p>موراها دزنا لخطوة حماية وتهيئة الأقراص (Storage &amp; Security) وفورماتينا الديسك 1 و 2 مع تفعيل ميزة الأمان الذكية لي كتطلب منك تكتب موديل الجهاز يدوياً باش تفادى أي مسح لبيانات أخرى بالغلط، ليدخل السيرفر بعدها فـ مرحلة التثبيت التلقائي ويدير (Redémarrage) باش يثبت الحزم والخدمات المدمجة (Integrated Packages).</p>
+            <p>وفالختام، تمت إدارة الحماية والوصول بنجاح عبر إنشاء حساب المسؤول (Administrator) وتعيين كلمة مرور قوية مع ضبط التحديثات الأمنية التلقائية لضمان استقرار السيستم واستمرارية العمل؛ والنتيجة هي بنية تحتية للتخزين واجدة دابا 100% ونقية، ومستعدة لاستضافة البيانات الحساسة وإدارتها بأفضل الطرق التقنية.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aperçu intégré du PDF (chargé uniquement au clic) -->
+      <div id="pdfPreviewWrap" class="hidden mt-6">
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <iframe id="pdfFrame" title="Aperçu du PDF : installation du Synology DS223"
+                  data-src="Installation_Synology_DS223.pdf#view=FitH"
+                  class="w-full" style="height: 75vh; min-height: 420px; border: 0; background: #ffffff;"></iframe>
+        </div>
+        <p class="text-xs text-[#C2CADB] mt-2 text-center">
+          Sur mobile, l’aperçu peut n’afficher que la première page : utilisez « Consulter le PDF ».
+        </p>
+      </div>
+    </section>
+
     <!-- ===== DIPLÔMES ET FORMATIONS ===== -->
     <section id="education" class="py-16 border-t border-[#1E6BFF]/25">
       <div class="text-center mb-12">
@@ -534,6 +649,29 @@
           }, 2500);
         } catch (err) {
           console.error('Erreur lors de la copie :', err);
+        }
+      });
+    }
+
+    const pdfToggleBtn = document.getElementById('pdfToggleBtn');
+    const pdfPreviewWrap = document.getElementById('pdfPreviewWrap');
+    const pdfFrame = document.getElementById('pdfFrame');
+    const pdfToggleLabel = document.getElementById('pdfToggleLabel');
+
+    if (pdfToggleBtn && pdfPreviewWrap && pdfFrame && pdfToggleLabel) {
+      pdfToggleBtn.addEventListener('click', () => {
+        const isHidden = pdfPreviewWrap.classList.contains('hidden');
+        if (isHidden) {
+          if (!pdfFrame.src && pdfFrame.dataset.src) {
+            pdfFrame.src = pdfFrame.dataset.src;
+          }
+          pdfPreviewWrap.classList.remove('hidden');
+          pdfToggleBtn.setAttribute('aria-expanded', 'true');
+          pdfToggleLabel.textContent = 'Masquer l’aperçu';
+        } else {
+          pdfPreviewWrap.classList.add('hidden');
+          pdfToggleBtn.setAttribute('aria-expanded', 'false');
+          pdfToggleLabel.textContent = 'Aperçu intégré';
         }
       });
     }
