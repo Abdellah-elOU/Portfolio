@@ -102,6 +102,23 @@
       transform: scale(1.06);
     }
 
+    /* Experience organization badge frame */
+    .exp-logo-box {
+      width: 3.5rem;
+      height: 3.5rem;
+      background: #ffffff;
+      border: 1px solid rgba(30, 107, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .exp-logo-box img {
+      max-width: 2.85rem;
+      max-height: 2.85rem;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
     .partners-marquee-wrap:hover .partners-track,
     .partners-marquee-wrap:focus-within .partners-track,
     .partners-track.paused {
@@ -381,17 +398,26 @@
       </div>
 
       <div class="relative pl-6 ml-4 space-y-10" style="border-left: 2px solid rgba(30, 107, 255, 0.45);">
-        <!-- Item 1 -->
+        <!-- Item 1: Pluriel Informatique et Communication -->
         <div class="relative">
           <div class="absolute -left-8 top-1.5 w-4 h-4 rounded-full" style="background: #1E6BFF; border: 3px solid #0B0B0F;"></div>
           <div class="glass-card rounded-2xl p-6 hover-lift">
-            <div class="flex flex-wrap justify-between items-start gap-2">
-              <h3 class="text-xl font-bold text-white">Pluriel Informatique et Communication</h3>
+            <div class="flex flex-wrap justify-between items-start gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="exp-logo-box rounded-xl flex items-center justify-center p-1.5 overflow-hidden">
+                  <img src="Logo EXPERIENCES/logo-pluriel.png" alt="Logo Pluriel Informatique et Communication"
+                       onerror="handleExperienceLogoError(this, 'fa-building')" />
+                  <i class="fas fa-building text-lg hidden" style="color: #1E6BFF;"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-white">Pluriel Informatique et Communication</h3>
+                  <p class="text-sm font-medium mt-0.5" style="color: #E0122F;">Technicien Support IT &amp; Réseaux · Marrakech</p>
+                </div>
+              </div>
               <span class="text-sm px-3 py-1 rounded-full font-medium"
                     style="background: rgba(30, 107, 255, 0.16); color: #1E6BFF;">2025 – Aujourd'hui</span>
             </div>
-            <p class="text-sm font-medium mt-0.5" style="color: #E0122F;">Technicien Support IT &amp; Réseaux · Marrakech</p>
-            <ul class="mt-3 space-y-1.5 text-sm text-[#D6DDF0] list-disc list-inside">
+            <ul class="mt-4 space-y-1.5 text-sm text-[#D6DDF0] list-disc list-inside">
               <li>Résolution des incidents techniques liés aux systèmes hôteliers et de restauration Pluriel PMS / POS.</li>
               <li>Administration Active Directory (création et gestion des utilisateurs, groupes de sécurité et stratégies GPO).</li>
               <li>Mise en place et gestion des solutions de sauvegarde des données sur serveurs Synology NAS.</li>
@@ -400,51 +426,78 @@
           </div>
         </div>
 
-        <!-- Item 2 -->
+        <!-- Item 2: ISTA de Textile et Confection Doudiate (OFPPT) -->
         <div class="relative">
           <div class="absolute -left-8 top-1.5 w-4 h-4 rounded-full" style="background: #E0122F; border: 3px solid #0B0B0F;"></div>
           <div class="glass-card rounded-2xl p-6 hover-lift">
-            <div class="flex flex-wrap justify-between items-start gap-2">
-              <h3 class="text-xl font-bold text-white">ISTA de Textile et Confection Doudiate</h3>
+            <div class="flex flex-wrap justify-between items-start gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="exp-logo-box rounded-xl flex items-center justify-center p-1.5 overflow-hidden">
+                  <img src="Logo EXPERIENCES/OFPPT.PNG.webp" data-alt-src="Logo EXPERIENCES/OFPPT.png|Logo EXPERIENCES/OFPPT.jpg" alt="Logo OFPPT - ISTA Doudiate"
+                       onerror="handleExperienceLogoError(this)" />
+                  <i class="fas fa-network-wired text-lg hidden" style="color: #E0122F;"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-white">ISTA de Textile et Confection Doudiate</h3>
+                  <p class="text-sm font-medium mt-0.5" style="color: #1E6BFF;">Stagiaire Infrastructure Réseau · Marrakech</p>
+                </div>
+              </div>
               <span class="text-sm px-3 py-1 rounded-full font-medium"
                     style="background: rgba(224, 18, 47, 0.16); color: #E0122F;">Avr. 2025 – Mai 2025</span>
             </div>
-            <p class="text-sm font-medium mt-0.5" style="color: #1E6BFF;">Stagiaire Infrastructure Réseau · Marrakech</p>
-            <ul class="mt-3 space-y-1.5 text-sm text-[#D6DDF0] list-disc list-inside">
+            <ul class="mt-4 space-y-1.5 text-sm text-[#D6DDF0] list-disc list-inside">
               <li>Installation et déploiement du réseau local (LAN) et de l'accès Internet au sein de l'établissement.</li>
               <li>Installation, paramétrage et mise en service des équipements réseau, routeurs et points d'accès Wi-Fi.</li>
             </ul>
           </div>
         </div>
 
-        <!-- Item 3 -->
+        <!-- Item 3: Institut Spécialisé Industriel (ISIM) -->
         <div class="relative">
           <div class="absolute -left-8 top-1.5 w-4 h-4 rounded-full" style="background: #1E6BFF; border: 3px solid #0B0B0F;"></div>
           <div class="glass-card rounded-2xl p-6 hover-lift">
-            <div class="flex flex-wrap justify-between items-start gap-2">
-              <h3 class="text-xl font-bold text-white">Institut Spécialisé Industriel (ISIM)</h3>
+            <div class="flex flex-wrap justify-between items-start gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="exp-logo-box rounded-xl flex items-center justify-center p-1.5 overflow-hidden">
+                  <img src="Logo EXPERIENCES/OFPPT.PNG.webp" data-alt-src="Logo EXPERIENCES/OFPPT.png|Logo EXPERIENCES/OFPPT.jpg" alt="Logo OFPPT - Institut Spécialisé Industriel (ISIM)"
+                       onerror="handleExperienceLogoError(this)" />
+                  <i class="fas fa-shield-halved text-xl hidden" style="color: #1E6BFF;"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-white">Institut Spécialisé Industriel (ISIM)</h3>
+                  <p class="text-sm font-medium mt-0.5" style="color: #E0122F;">Stagiaire Sécurité Réseau &amp; Infrastructure · Marrakech</p>
+                </div>
+              </div>
               <span class="text-sm px-3 py-1 rounded-full font-medium"
                     style="background: rgba(30, 107, 255, 0.16); color: #1E6BFF;">Mars 2025</span>
             </div>
-            <p class="text-sm font-medium mt-0.5" style="color: #E0122F;">Stagiaire Sécurité Réseau &amp; Infrastructure · Marrakech</p>
-            <ul class="mt-3 space-y-1.5 text-sm text-[#D6DDF0] list-disc list-inside">
+            <ul class="mt-4 space-y-1.5 text-sm text-[#D6DDF0] list-disc list-inside">
               <li>Installation et configuration d'une solution de sécurité réseau et pare-feu (pfSense) pour l'établissement.</li>
               <li>Installation, configuration et maintenance des systèmes de vidéosurveillance IP, montage de racks et câblage structuré.</li>
             </ul>
           </div>
         </div>
 
-        <!-- Item 4 -->
+        <!-- Item 4: Centre Hospitalier Universitaire Mohammed VI -->
         <div class="relative">
           <div class="absolute -left-8 top-1.5 w-4 h-4 rounded-full" style="background: #E0122F; border: 3px solid #0B0B0F;"></div>
           <div class="glass-card rounded-2xl p-6 hover-lift">
-            <div class="flex flex-wrap justify-between items-start gap-2">
-              <h3 class="text-xl font-bold text-white">Centre Hospitalier Universitaire Mohammed VI</h3>
+            <div class="flex flex-wrap justify-between items-start gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="exp-logo-box rounded-xl flex items-center justify-center p-1.5 overflow-hidden">
+                  <img src="Logo EXPERIENCES/wNN-y6oF_400x400.jpg" data-alt-src="Logo EXPERIENCES/PALM PLAZA.png|Logo EXPERIENCES/PALM PLAZA_2.png" alt="Logo avec palmier - CHU Mohammed VI"
+                       onerror="handleExperienceLogoError(this)" />
+                  <i class="fas fa-hospital text-xl hidden" style="color: #E0122F;"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-white">Centre Hospitalier Universitaire Mohammed VI</h3>
+                  <p class="text-sm font-medium mt-0.5" style="color: #1E6BFF;">Stagiaire Support Informatique · Marrakech</p>
+                </div>
+              </div>
               <span class="text-sm px-3 py-1 rounded-full font-medium"
                     style="background: rgba(224, 18, 47, 0.16); color: #E0122F;">Mars 2024</span>
             </div>
-            <p class="text-sm font-medium mt-0.5" style="color: #1E6BFF;">Stagiaire Support Informatique · Marrakech</p>
-            <ul class="mt-3 space-y-1.5 text-sm text-[#D6DDF0] list-disc list-inside">
+            <ul class="mt-4 space-y-1.5 text-sm text-[#D6DDF0] list-disc list-inside">
               <li>Installation et déploiement des systèmes d'exploitation (Windows, Linux) sur les postes de travail.</li>
               <li>Maintenance préventive, diagnostic et résolution des pannes matérielles et logicielles du parc informatique.</li>
             </ul>
@@ -1046,6 +1099,26 @@
   </footer>
 
   <script>
+    // Handle experience organization logos with optional alternate paths and clean icon fallback
+    function handleExperienceLogoError(imgEl) {
+      try {
+        if (!imgEl) return;
+        const alts = (imgEl.dataset.altSrc || '').split('|').filter(Boolean);
+        const tried = Number(imgEl.dataset.triedCount || '0');
+        if (tried < alts.length) {
+          imgEl.dataset.triedCount = String(tried + 1);
+          imgEl.src = alts[tried];
+          return;
+        }
+        imgEl.classList.add('hidden');
+        if (imgEl.nextElementSibling) {
+          imgEl.nextElementSibling.classList.remove('hidden');
+        }
+      } catch (err) {
+        if (imgEl) imgEl.classList.add('hidden');
+      }
+    }
+
     // Try alternate filename variants inside partners/ before showing text badge
     function handlePartnerLogoError(imgEl) {
       try {
