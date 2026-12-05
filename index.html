@@ -11,7 +11,7 @@
   <!-- Google Fonts: Inter for French UI and Noto Sans Arabic for RTL Arabic documentation -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" />
   <style>
-    /* 60-30-10 Color System: #F4F1EA (60% warm cream), #141B2D (30% deep navy), #FF5A4E (10% coral-red) */
+    /* 60-30-10 Color System: #F4F1EA (60% Ivory), #141B2D (30% Dark Navy), #FF5A4E (10% Coral) */
     :root {
       --bg-base: #F4F1EA;
       --panel: rgba(255, 255, 255, 0.92);
@@ -33,13 +33,13 @@
       color: #141B2D;
     }
 
-    /* Arabic documentation styling */
+    /* Arabic documentation styling with RTL readability */
     .arabic-text {
       font-family: 'Noto Sans Arabic', 'Inter', system-ui, sans-serif;
       line-height: 2;
     }
 
-    /* Light surface card with deep navy border */
+    /* Elevated surface card on ivory background */
     .glass-card {
       background: var(--panel);
       backdrop-filter: blur(10px);
@@ -47,7 +47,7 @@
       box-shadow: 0 12px 28px -16px rgba(20, 27, 45, 0.14);
     }
 
-    /* Elevation and border transition on hover */
+    /* Elevation and coral accent hover transition */
     .hover-lift {
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
       will-change: transform;
@@ -59,7 +59,7 @@
       border-color: var(--coral);
     }
 
-    /* Accent highlight on selected text */
+    /* Text selection highlight */
     ::selection {
       background: #FF5A4E;
       color: #FFFFFF;
@@ -78,7 +78,7 @@
     .partners-track {
       display: flex;
       width: max-content;
-      animation: partners-marquee 36s linear infinite;
+      animation: partners-marquee 40s linear infinite;
       will-change: transform;
     }
 
@@ -130,6 +130,7 @@
       max-height: 3.85rem;
     }
 
+    /* Pause marquee on hover, focus-within, or manual toggle class */
     .partners-marquee-wrap:hover .partners-track,
     .partners-marquee-wrap:focus-within .partners-track,
     .partners-track.paused {
@@ -405,7 +406,7 @@
       </div>
 
       <script>
-        // Fallback handler for experience organization logos
+        // Fallback handler for experience and partner organization logos
         function handleExperienceLogoError(imgEl) {
           try {
             if (!imgEl) return;
@@ -421,7 +422,7 @@
               imgEl.nextElementSibling.classList.remove('hidden');
             }
           } catch (err) {
-            console.error('Erreur logo expérience :', err);
+            console.error('Erreur logo organisation :', err);
           }
         }
       </script>
@@ -548,7 +549,7 @@
       </div>
 
       <div class="grid lg:grid-cols-2 gap-6">
-        <!-- French project documentation card (four removed badges omitted) -->
+        <!-- French project documentation card -->
         <div class="glass-card rounded-2xl p-6 hover-lift flex flex-col">
           <div class="flex items-center gap-3 mb-4">
             <span class="p-2.5 rounded-xl" style="background: rgba(255, 90, 78, 0.14); color: #FF5A4E;">
@@ -757,56 +758,123 @@
 
       <div class="partners-marquee-wrap overflow-hidden relative py-2">
         <div id="partnersTrack" class="partners-track gap-5">
-          <!-- Set 1 -->
+          <!-- Set 1: All 13 partner establishments with full French names -->
           <div class="flex gap-5 shrink-0">
             <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
               <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
-                <img src="Logo EXPERIENCES/PALM PLAZA.png" alt="Logo Palm Plaza"
+                <img src="partners/Anezi.png" alt="Anezi Tower Hotel"
                      onerror="handleExperienceLogoError(this)" />
                 <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
               </div>
-              <span class="text-sm font-bold text-[#141B2D]">Palm Plaza</span>
-              <span class="text-xs text-[#141B2D]/70 mt-0.5">Hôtellerie &amp; Réseau</span>
+              <span class="text-sm font-bold text-[#141B2D]">Anezi Tower Hotel</span>
             </div>
 
             <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
               <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
-                <img src="Logo EXPERIENCES/PALM PLAZA_2.png" alt="Logo Palm Plaza Spa"
+                <img src="partners/ES SAADI.jpg" alt="Es Saadi Marrakech Resort"
                      onerror="handleExperienceLogoError(this)" />
-                <i class="fas fa-concierge-bell text-2xl hidden" style="color: #FF5A4E;"></i>
+                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
               </div>
-              <span class="text-sm font-bold text-[#141B2D]">Palm Plaza Spa</span>
-              <span class="text-xs text-[#141B2D]/70 mt-0.5">Support PMS / POS</span>
+              <span class="text-sm font-bold text-[#141B2D]">Es Saadi Marrakech Resort</span>
             </div>
 
             <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
               <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
-                <img src="Logo EXPERIENCES/logo-pluriel.png" alt="Logo Pluriel Informatique"
+                <img src="partners/GRAY Boutique hotel casablanca.jpg" alt="Gray Boutique Hotel Casablanca"
                      onerror="handleExperienceLogoError(this)" />
-                <i class="fas fa-server text-2xl hidden" style="color: #141B2D;"></i>
+                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
               </div>
-              <span class="text-sm font-bold text-[#141B2D]">Pluriel Informatique</span>
-              <span class="text-xs text-[#141B2D]/70 mt-0.5">Support IT &amp; Systèmes</span>
+              <span class="text-sm font-bold text-[#141B2D]">Gray Boutique Hotel Casablanca</span>
             </div>
 
             <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
               <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
-                <img src="Logo EXPERIENCES/OFPPT.PNG.webp" data-alt-src="Logo EXPERIENCES/OFPPT.png|Logo EXPERIENCES/OFPPT.jpg" alt="Logo OFPPT"
+                <img src="partners/IBEROSTAR.png" alt="Iberostar Hotels & Resorts"
                      onerror="handleExperienceLogoError(this)" />
-                <i class="fas fa-graduation-cap text-2xl hidden" style="color: #FF5A4E;"></i>
+                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
               </div>
-              <span class="text-sm font-bold text-[#141B2D]">OFPPT · ISTA &amp; ISIM</span>
-              <span class="text-xs text-[#141B2D]/70 mt-0.5">Sécurité &amp; LAN</span>
+              <span class="text-sm font-bold text-[#141B2D]">Iberostar Hotels &amp; Resorts</span>
             </div>
 
             <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
               <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
-                <img src="Logo EXPERIENCES/wNN-y6oF_400x400.jpg" alt="Logo CHU Mohammed VI"
+                <img src="partners/LA RENAISSANCE.png" alt="La Renaissance Hotel"
                      onerror="handleExperienceLogoError(this)" />
-                <i class="fas fa-hospital text-2xl hidden" style="color: #141B2D;"></i>
+                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
               </div>
-              <span class="text-sm font-bold text-[#141B2D]">CHU Mohammed VI</span>
-              <span class="text-xs text-[#141B2D]/70 mt-0.5">Support &amp; Déploiement</span>
+              <span class="text-sm font-bold text-[#141B2D]">La Renaissance Hotel</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="partners/MOGADOR HOTEL.png" alt="Grand Mogador Hotels"
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">Grand Mogador Hotels</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="partners/PALM PLAZA.png" alt="Palm Plaza Hôtel & Spa"
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">Palm Plaza Hôtel &amp; Spa</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="partners/RIAD PARK.png" alt="Marrakech Riad Park & Spa"
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">Marrakech Riad Park &amp; Spa</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="partners/SAHARA.jpg" alt="Sahara Palace Marrakech"
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">Sahara Palace Marrakech</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="partners/bfk.png" alt="Bellydivision Kitchen"
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-utensils text-2xl hidden" style="color: #141B2D;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">Bellydivision Kitchen</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="partners/cesar hotel.jpg" alt="Cesar Resort & Spa"
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">Cesar Resort &amp; Spa</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="partners/le lido.jpg" alt="Le Lido Thalasso & Spa"
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-utensils text-2xl hidden" style="color: #141B2D;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">Le Lido Thalasso &amp; Spa</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="partners/restorent la marlette.jpg" alt="La Marlette Café, Restaurant & Boulangerie"
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-utensils text-2xl hidden" style="color: #141B2D;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">La Marlette Café, Restaurant &amp; Boulangerie</span>
             </div>
           </div>
 
@@ -814,52 +882,119 @@
           <div class="flex gap-5 shrink-0" aria-hidden="true">
             <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
               <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
-                <img src="Logo EXPERIENCES/PALM PLAZA.png" alt=""
+                <img src="partners/Anezi.png" alt=""
                      onerror="handleExperienceLogoError(this)" />
                 <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
               </div>
-              <span class="text-sm font-bold text-[#141B2D]">Palm Plaza</span>
-              <span class="text-xs text-[#141B2D]/70 mt-0.5">Hôtellerie &amp; Réseau</span>
+              <span class="text-sm font-bold text-[#141B2D]">Anezi Tower Hotel</span>
             </div>
 
             <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
               <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
-                <img src="Logo EXPERIENCES/PALM PLAZA_2.png" alt=""
+                <img src="partners/ES SAADI.jpg" alt=""
                      onerror="handleExperienceLogoError(this)" />
-                <i class="fas fa-concierge-bell text-2xl hidden" style="color: #FF5A4E;"></i>
+                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
               </div>
-              <span class="text-sm font-bold text-[#141B2D]">Palm Plaza Spa</span>
-              <span class="text-xs text-[#141B2D]/70 mt-0.5">Support PMS / POS</span>
+              <span class="text-sm font-bold text-[#141B2D]">Es Saadi Marrakech Resort</span>
             </div>
 
             <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
               <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
-                <img src="Logo EXPERIENCES/logo-pluriel.png" alt=""
+                <img src="partners/GRAY Boutique hotel casablanca.jpg" alt=""
                      onerror="handleExperienceLogoError(this)" />
-                <i class="fas fa-server text-2xl hidden" style="color: #141B2D;"></i>
+                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
               </div>
-              <span class="text-sm font-bold text-[#141B2D]">Pluriel Informatique</span>
-              <span class="text-xs text-[#141B2D]/70 mt-0.5">Support IT &amp; Systèmes</span>
+              <span class="text-sm font-bold text-[#141B2D]">Gray Boutique Hotel Casablanca</span>
             </div>
 
             <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
               <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
-                <img src="Logo EXPERIENCES/OFPPT.PNG.webp" data-alt-src="Logo EXPERIENCES/OFPPT.png|Logo EXPERIENCES/OFPPT.jpg" alt=""
+                <img src="partners/IBEROSTAR.png" alt=""
                      onerror="handleExperienceLogoError(this)" />
-                <i class="fas fa-graduation-cap text-2xl hidden" style="color: #FF5A4E;"></i>
+                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
               </div>
-              <span class="text-sm font-bold text-[#141B2D]">OFPPT · ISTA &amp; ISIM</span>
-              <span class="text-xs text-[#141B2D]/70 mt-0.5">Sécurité &amp; LAN</span>
+              <span class="text-sm font-bold text-[#141B2D]">Iberostar Hotels &amp; Resorts</span>
             </div>
 
             <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
               <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
-                <img src="Logo EXPERIENCES/wNN-y6oF_400x400.jpg" alt=""
+                <img src="partners/LA RENAISSANCE.png" alt=""
                      onerror="handleExperienceLogoError(this)" />
-                <i class="fas fa-hospital text-2xl hidden" style="color: #141B2D;"></i>
+                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
               </div>
-              <span class="text-sm font-bold text-[#141B2D]">CHU Mohammed VI</span>
-              <span class="text-xs text-[#141B2D]/70 mt-0.5">Support &amp; Déploiement</span>
+              <span class="text-sm font-bold text-[#141B2D]">La Renaissance Hotel</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="partners/MOGADOR HOTEL.png" alt=""
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">Grand Mogador Hotels</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="partners/PALM PLAZA.png" alt=""
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">Palm Plaza Hôtel &amp; Spa</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="partners/RIAD PARK.png" alt=""
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">Marrakech Riad Park &amp; Spa</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="partners/SAHARA.jpg" alt=""
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">Sahara Palace Marrakech</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="partners/bfk.png" alt=""
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-utensils text-2xl hidden" style="color: #141B2D;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">Bellydivision Kitchen</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="partners/cesar hotel.jpg" alt=""
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">Cesar Resort &amp; Spa</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="partners/le lido.jpg" alt=""
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-utensils text-2xl hidden" style="color: #141B2D;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">Le Lido Thalasso &amp; Spa</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="partners/restorent la marlette.jpg" alt=""
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-utensils text-2xl hidden" style="color: #141B2D;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">La Marlette Café, Restaurant &amp; Boulangerie</span>
             </div>
           </div>
         </div>
@@ -953,7 +1088,7 @@
                 <span>Envoyer un e-mail</span>
               </button>
 
-              <!-- Glowing green WhatsApp CTA preserved as requested -->
+              <!-- Glowing green WhatsApp button -->
               <button type="button" onclick="sendContactWhatsApp()"
                       class="w-full py-3.5 px-6 rounded-full font-bold text-sm sm:text-base text-white flex items-center justify-center gap-2.5 transition hover:brightness-110 cursor-pointer"
                       style="background: #22C55E; box-shadow: 0 0 22px rgba(34, 197, 94, 0.55);">
