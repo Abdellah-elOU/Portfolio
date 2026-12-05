@@ -11,13 +11,14 @@
   <!-- Google Fonts: Inter for French UI and Noto Sans Arabic for RTL Arabic documentation -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" />
   <style>
-    /* Theme color tokens: #0B0B0F dark base, #1E6BFF primary blue, #E0122F accent red */
+    /* 60-30-10 Color System: #F4F1EA (60% warm cream), #141B2D (30% deep navy), #FF5A4E (10% coral-red) */
     :root {
-      --bg-base: #0B0B0F;
-      --panel: rgba(18, 18, 26, 0.88);
-      --panel-border: rgba(30, 107, 255, 0.32);
-      --primary: #1E6BFF;
-      --accent: #E0122F;
+      --bg-base: #F4F1EA;
+      --panel: rgba(255, 255, 255, 0.92);
+      --panel-border: rgba(20, 27, 45, 0.16);
+      --navy: #141B2D;
+      --coral: #FF5A4E;
+      --whatsapp: #22C55E;
     }
 
     html, body {
@@ -26,23 +27,24 @@
 
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 15% 10%, rgba(30, 107, 255, 0.18), transparent 45%),
-                  radial-gradient(circle at 85% 20%, rgba(224, 18, 47, 0.14), transparent 45%),
-                  #0B0B0F;
-      color: #F4F6FB;
+      background: radial-gradient(circle at 14% 10%, rgba(255, 90, 78, 0.08), transparent 45%),
+                  radial-gradient(circle at 86% 18%, rgba(20, 27, 45, 0.07), transparent 45%),
+                  #F4F1EA;
+      color: #141B2D;
     }
 
-    /* Arabic documentation styling matching projets.js */
+    /* Arabic documentation styling */
     .arabic-text {
       font-family: 'Noto Sans Arabic', 'Inter', system-ui, sans-serif;
       line-height: 2;
     }
 
-    /* Glassmorphic dark surface card */
+    /* Light surface card with deep navy border */
     .glass-card {
       background: var(--panel);
       backdrop-filter: blur(10px);
       border: 1px solid var(--panel-border);
+      box-shadow: 0 12px 28px -16px rgba(20, 27, 45, 0.14);
     }
 
     /* Elevation and border transition on hover */
@@ -53,17 +55,17 @@
 
     .hover-lift:hover {
       transform: translateY(-5px);
-      box-shadow: 0 20px 40px -14px rgba(30, 107, 255, 0.28);
-      border-color: var(--primary);
+      box-shadow: 0 20px 38px -14px rgba(20, 27, 45, 0.20);
+      border-color: var(--coral);
     }
 
     /* Accent highlight on selected text */
     ::selection {
-      background: #E0122F;
-      color: #ffffff;
+      background: #FF5A4E;
+      color: #FFFFFF;
     }
 
-    /* Smooth continuous horizontal marquee for hotel partner logos */
+    /* Smooth continuous horizontal marquee for partner logos */
     @keyframes partners-marquee {
       0% {
         transform: translateX(0%);
@@ -76,38 +78,37 @@
     .partners-track {
       display: flex;
       width: max-content;
-      animation: partners-marquee 38s linear infinite;
+      animation: partners-marquee 36s linear infinite;
       will-change: transform;
     }
 
-    /* Uniform high-contrast logo frame for both light and dark hotel emblems */
+    /* Uniform high-contrast logo frame */
     .partner-logo-box {
-      background: #ffffff;
-      border: 1px solid rgba(30, 107, 255, 0.35);
-      box-shadow: inset 0 0 12px rgba(11, 11, 15, 0.06);
-      height: 6.5rem;
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 27, 45, 0.16);
+      box-shadow: inset 0 0 10px rgba(20, 27, 45, 0.05);
+      height: 6.25rem;
     }
 
     .partner-logo-box img {
-      max-height: 4.75rem;
-      max-width: 11.5rem;
+      max-height: 4.5rem;
+      max-width: 11rem;
       width: auto;
       height: auto;
-      image-rendering: -webkit-optimize-contrast;
-      filter: contrast(1.06) saturate(1.08);
+      object-fit: contain;
       transition: transform 0.25s ease;
     }
 
     .glass-card:hover .partner-logo-box img {
-      transform: scale(1.06);
+      transform: scale(1.05);
     }
 
     /* Experience organization badge frame */
     .exp-logo-box {
       width: 3.5rem;
       height: 3.5rem;
-      background: #ffffff;
-      border: 1px solid rgba(30, 107, 255, 0.35);
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 27, 45, 0.18);
       flex-shrink: 0;
     }
 
@@ -119,7 +120,6 @@
       object-fit: contain;
     }
 
-    /* Enlarged frame and emblem sizing for OFPPT and CHU Mohammed VI */
     .exp-logo-box--large {
       width: 4.5rem;
       height: 4.5rem;
@@ -148,50 +148,50 @@
 <body class="antialiased overflow-x-hidden">
 
   <!-- ===== STICKY HEADER / NAVBAR ===== -->
-  <header class="sticky top-0 z-50 bg-[#0B0B0F]/95 backdrop-blur-md border-b border-[#1E6BFF]/25">
+  <header class="sticky top-0 z-50 bg-[#F4F1EA]/95 backdrop-blur-md border-b border-[#141B2D]/15">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 gap-4">
-        <a href="#about" class="text-lg sm:text-xl font-bold tracking-tight text-white whitespace-nowrap shrink-0">
-          Abdellah Elouadi<span style="color: #E0122F;">.</span>
+        <a href="#about" class="text-lg sm:text-xl font-extrabold tracking-tight text-[#141B2D] whitespace-nowrap shrink-0">
+          Abdellah Elouadi<span style="color: #FF5A4E;">.</span>
         </a>
 
         <!-- Desktop navigation links -->
-        <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-6 text-sm font-medium text-[#D0D7E6] whitespace-nowrap">
-          <a href="#about" class="hover:text-[#1E6BFF] transition">À propos</a>
-          <a href="#skills" class="hover:text-[#1E6BFF] transition">Compétences</a>
-          <a href="#experience" class="hover:text-[#1E6BFF] transition">Expérience</a>
-          <a href="#projects" class="hover:text-[#1E6BFF] transition">Projets</a>
-          <a href="#education" class="hover:text-[#1E6BFF] transition">Formation</a>
-          <a href="#languages" class="hover:text-[#1E6BFF] transition">Langues</a>
-          <a href="#partners" class="hover:text-[#1E6BFF] transition">Partenaires</a>
-          <a href="#contact" class="hover:text-[#1E6BFF] transition">Contact</a>
+        <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-6 text-sm font-semibold text-[#141B2D]/85 whitespace-nowrap">
+          <a href="#about" class="hover:text-[#FF5A4E] transition">À propos</a>
+          <a href="#skills" class="hover:text-[#FF5A4E] transition">Compétences</a>
+          <a href="#experience" class="hover:text-[#FF5A4E] transition">Expérience</a>
+          <a href="#projects" class="hover:text-[#FF5A4E] transition">Projets</a>
+          <a href="#education" class="hover:text-[#FF5A4E] transition">Formation</a>
+          <a href="#languages" class="hover:text-[#FF5A4E] transition">Langues</a>
+          <a href="#partners" class="hover:text-[#FF5A4E] transition">Partenaires</a>
+          <a href="#contact" class="hover:text-[#FF5A4E] transition">Contact</a>
         </nav>
 
         <div class="flex items-center gap-2 shrink-0">
           <a href="#contact"
-             class="hidden sm:inline-flex items-center justify-center text-white text-sm font-semibold px-4 py-2 rounded-lg transition shadow-lg whitespace-nowrap"
-             style="background: linear-gradient(135deg, #1E6BFF, #E0122F);">
+             class="hidden sm:inline-flex items-center justify-center text-white text-sm font-bold px-4 py-2 rounded-xl transition shadow-md whitespace-nowrap hover:brightness-110"
+             style="background: #FF5A4E; box-shadow: 0 8px 20px -6px rgba(255, 90, 78, 0.55);">
             Me contacter
           </a>
 
-          <!-- Mobile / tablet drawer toggle button -->
+          <!-- Mobile drawer toggle button -->
           <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false"
-                  class="lg:hidden p-3 rounded-lg text-[#D0D7E6] hover:text-white hover:bg-[#1E6BFF]/15 transition cursor-pointer">
+                  class="lg:hidden p-3 rounded-xl text-[#141B2D] hover:text-[#FF5A4E] hover:bg-[#141B2D]/10 transition cursor-pointer">
             <i class="fas fa-bars text-lg"></i>
           </button>
         </div>
       </div>
 
-      <!-- Mobile / tablet navigation menu -->
-      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-[#1E6BFF]/25 space-y-2 text-sm font-medium text-[#D0D7E6]">
-        <a href="#about" class="block py-2 px-3 rounded-lg hover:bg-[#1E6BFF]/15">À propos</a>
-        <a href="#skills" class="block py-2 px-3 rounded-lg hover:bg-[#1E6BFF]/15">Compétences</a>
-        <a href="#experience" class="block py-2 px-3 rounded-lg hover:bg-[#1E6BFF]/15">Expérience</a>
-        <a href="#projects" class="block py-2 px-3 rounded-lg hover:bg-[#1E6BFF]/15">Projets</a>
-        <a href="#education" class="block py-2 px-3 rounded-lg hover:bg-[#1E6BFF]/15">Formation</a>
-        <a href="#languages" class="block py-2 px-3 rounded-lg hover:bg-[#1E6BFF]/15">Langues</a>
-        <a href="#partners" class="block py-2 px-3 rounded-lg hover:bg-[#1E6BFF]/15">Partenaires</a>
-        <a href="#contact" class="block py-2 px-3 rounded-lg hover:bg-[#1E6BFF]/15">Contact</a>
+      <!-- Mobile navigation drawer -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-[#141B2D]/15 space-y-2 text-sm font-semibold text-[#141B2D]">
+        <a href="#about" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-[#FF5A4E]/10 hover:text-[#FF5A4E]">À propos</a>
+        <a href="#skills" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-[#FF5A4E]/10 hover:text-[#FF5A4E]">Compétences</a>
+        <a href="#experience" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-[#FF5A4E]/10 hover:text-[#FF5A4E]">Expérience</a>
+        <a href="#projects" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-[#FF5A4E]/10 hover:text-[#FF5A4E]">Projets</a>
+        <a href="#education" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-[#FF5A4E]/10 hover:text-[#FF5A4E]">Formation</a>
+        <a href="#languages" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-[#FF5A4E]/10 hover:text-[#FF5A4E]">Langues</a>
+        <a href="#partners" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-[#FF5A4E]/10 hover:text-[#FF5A4E]">Partenaires</a>
+        <a href="#contact" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-[#FF5A4E]/10 hover:text-[#FF5A4E]">Contact</a>
       </div>
     </div>
   </header>
@@ -202,52 +202,52 @@
     <section id="about" class="py-16 lg:py-24 grid lg:grid-cols-5 gap-10 items-center">
       <div class="lg:col-span-3">
         <div class="flex flex-wrap gap-2.5 mb-4">
-          <span class="text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1.5"
-                style="background: rgba(30, 107, 255, 0.14); color: #1E6BFF; border: 1px solid rgba(30, 107, 255, 0.38);">
+          <span class="text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5"
+                style="background: rgba(255, 90, 78, 0.14); color: #FF5A4E; border: 1px solid rgba(255, 90, 78, 0.35);">
             <i class="fas fa-headset"></i> Support IT &amp; Helpdesk
           </span>
-          <span class="text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1.5"
-                style="background: rgba(224, 18, 47, 0.14); color: #E0122F; border: 1px solid rgba(224, 18, 47, 0.38);">
+          <span class="text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5"
+                style="background: rgba(20, 27, 45, 0.08); color: #141B2D; border: 1px solid rgba(20, 27, 45, 0.22);">
             <i class="fas fa-network-wired"></i> Réseaux &amp; Systèmes
           </span>
-          <span class="text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1.5"
-                style="background: rgba(30, 107, 255, 0.10); color: #D0D7E6; border: 1px solid rgba(30, 107, 255, 0.28);">
-            <i class="fas fa-map-pin" style="color: #E0122F;"></i> Marrakech, Maroc
+          <span class="text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5"
+                style="background: #FFFFFF; color: #141B2D; border: 1px solid rgba(20, 27, 45, 0.18);">
+            <i class="fas fa-map-pin" style="color: #FF5A4E;"></i> Marrakech, Maroc
           </span>
         </div>
 
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight text-white">
-          Abdellah <span style="color: #1E6BFF;">Elouadi</span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-[#141B2D]">
+          Abdellah <span style="color: #FF5A4E;">Elouadi</span>
         </h1>
 
-        <p class="text-lg sm:text-xl font-medium mt-2" style="color: #E0122F;">
+        <p class="text-lg sm:text-xl font-bold mt-2 text-[#141B2D]/85">
           Technicien Réseaux &amp; Systèmes | Technicien Support IT | Helpdesk
         </p>
 
-        <p class="mt-4 text-[#C2CADB] max-w-2xl leading-relaxed">
+        <p class="mt-4 text-[#141B2D]/80 max-w-2xl leading-relaxed">
           Professionnel engagé et orienté résultats, je mets ma rigueur, mon sens de l'écoute et ma réactivité au service de la continuité opérationnelle des utilisateurs et des entreprises. Fort d'expériences concrètes au sein d'environnements exigeants (secteur hospitalier, enseignement et hôtellerie-restauration), j'assure un accompagnement fiable et réactif sur site comme à distance.
         </p>
 
-        <div class="mt-6 flex flex-wrap gap-5 text-sm">
-          <a href="mailto:abdellahelouadi14@gmail.com" class="flex items-center gap-2 py-1 text-[#E6ECF8] hover:text-[#1E6BFF] transition">
-            <i class="fas fa-envelope" style="color: #1E6BFF;"></i> abdellahelouadi14@gmail.com
+        <div class="mt-6 flex flex-wrap gap-5 text-sm font-semibold">
+          <a href="mailto:abdellahelouadi14@gmail.com" class="flex items-center gap-2 py-1 text-[#141B2D] hover:text-[#FF5A4E] transition">
+            <i class="fas fa-envelope" style="color: #FF5A4E;"></i> abdellahelouadi14@gmail.com
           </a>
-          <a href="tel:+212644905747" class="flex items-center gap-2 py-1 text-[#E6ECF8] hover:text-[#E0122F] transition">
-            <i class="fas fa-phone" style="color: #E0122F;"></i> 0644905747
+          <a href="tel:+212644905747" class="flex items-center gap-2 py-1 text-[#141B2D] hover:text-[#FF5A4E] transition">
+            <i class="fas fa-phone" style="color: #FF5A4E;"></i> 0644905747
           </a>
         </div>
 
         <div class="mt-8 flex flex-wrap gap-4">
           <a href="#contact"
-             class="font-semibold px-7 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2"
-             style="background: #E0122F; color: #ffffff; box-shadow: 0 12px 24px -8px rgba(224, 18, 47, 0.45);">
+             class="font-bold px-7 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2 hover:brightness-110"
+             style="background: #FF5A4E; color: #FFFFFF; box-shadow: 0 12px 24px -8px rgba(255, 90, 78, 0.50);">
             <i class="fas fa-paper-plane"></i> Me contacter
           </a>
 
           <a href="CV_Abdellah_Elouadi.pdf" download
-             class="font-medium px-7 py-3.5 rounded-xl transition flex items-center gap-2"
-             style="background: rgba(30, 107, 255, 0.16); color: #ffffff; border: 1px solid rgba(30, 107, 255, 0.45);">
-            <i class="fas fa-download" style="color: #1E6BFF;"></i> Télécharger le CV
+             class="font-semibold px-7 py-3.5 rounded-xl transition flex items-center gap-2 hover:border-[#FF5A4E]"
+             style="background: #141B2D; color: #F4F1EA; border: 1px solid #141B2D;">
+            <i class="fas fa-download" style="color: #FF5A4E;"></i> Télécharger le CV
           </a>
         </div>
       </div>
@@ -255,7 +255,7 @@
       <!-- Profile photo with inline SVG fallback -->
       <div class="lg:col-span-2 flex justify-center items-center">
         <div class="w-64 h-64 sm:w-72 sm:h-72 rounded-2xl overflow-hidden shadow-2xl flex-shrink-0 hover-lift relative"
-             style="border: 4px solid #1E6BFF; background: #0B0B0F; box-shadow: 0 0 35px rgba(30, 107, 255, 0.25);">
+             style="border: 4px solid #141B2D; background: #141B2D; box-shadow: 0 20px 40px -15px rgba(20, 27, 45, 0.35);">
           <script>
             // Define early so inline onerror handlers never hit an uninitialized reference
             function handleProfileImageError(imgEl) {
@@ -280,24 +280,20 @@
             class="w-full h-full object-cover object-top"
             onerror="handleProfileImageError(this)"
           />
-          <div id="profile-svg-fallback" class="hidden w-full h-full items-center justify-center bg-[#12121A]">
+          <div id="profile-svg-fallback" class="hidden w-full h-full items-center justify-center bg-[#141B2D]">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 288" class="w-full h-full" role="img" aria-label="Portrait illustratif Abdellah Elouadi">
               <defs>
                 <radialGradient id="heroAvatarBg" cx="50%" cy="35%" r="65%">
-                  <stop offset="0%" stop-color="#1E6BFF" stop-opacity="0.34" />
-                  <stop offset="68%" stop-color="#E0122F" stop-opacity="0.14" />
-                  <stop offset="100%" stop-color="#0B0B0F" stop-opacity="1" />
+                  <stop offset="0%" stop-color="#FF5A4E" stop-opacity="0.30" />
+                  <stop offset="68%" stop-color="#F4F1EA" stop-opacity="0.12" />
+                  <stop offset="100%" stop-color="#141B2D" stop-opacity="1" />
                 </radialGradient>
-                <linearGradient id="heroPillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#1E6BFF" />
-                  <stop offset="100%" stop-color="#E0122F" />
-                </linearGradient>
               </defs>
               <rect width="288" height="288" fill="url(#heroAvatarBg)" />
-              <circle cx="144" cy="110" r="42" fill="#171722" stroke="#1E6BFF" stroke-width="3" />
-              <path d="M68 236 C68 188, 103 164, 144 164 C185 164, 220 188, 220 236" fill="#171722" stroke="#1E6BFF" stroke-width="3" />
-              <rect x="88" y="242" width="112" height="30" rx="15" fill="url(#heroPillGrad)" />
-              <text x="144" y="262" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="700">AE · IT &amp; RÉSEAUX</text>
+              <circle cx="144" cy="110" r="42" fill="#1E2740" stroke="#FF5A4E" stroke-width="3" />
+              <path d="M68 236 C68 188, 103 164, 144 164 C185 164, 220 188, 220 236" fill="#1E2740" stroke="#F4F1EA" stroke-width="3" />
+              <rect x="82" y="242" width="124" height="30" rx="15" fill="#FF5A4E" />
+              <text x="144" y="262" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="800">AE · IT &amp; RÉSEAUX</text>
             </svg>
           </div>
         </div>
@@ -305,13 +301,13 @@
     </section>
 
     <!-- ===== COMPÉTENCES TECHNIQUES (#skills) ===== -->
-    <section id="skills" class="py-16 border-t border-[#1E6BFF]/25">
+    <section id="skills" class="py-16 border-t border-[#141B2D]/15">
       <div class="text-center mb-12">
-        <span class="font-semibold text-sm tracking-widest uppercase" style="color: #1E6BFF;">
+        <span class="font-bold text-sm tracking-widest uppercase" style="color: #FF5A4E;">
           <i class="fas fa-cogs mr-2"></i> Compétences Techniques
         </span>
-        <h2 class="text-3xl md:text-4xl font-bold mt-2 text-white">Expertise &amp; Stack Technique</h2>
-        <p class="text-[#C2CADB] mt-3 max-w-2xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-extrabold mt-2 text-[#141B2D]">Expertise &amp; Stack Technique</h2>
+        <p class="text-[#141B2D]/75 mt-3 max-w-2xl mx-auto">
           Maîtrise opérationnelle des réseaux, des systèmes serveurs, du stockage, de la sécurité et du support utilisateurs.
         </p>
       </div>
@@ -320,26 +316,26 @@
         <!-- Card 1: Réseaux & Sécurité -->
         <div class="glass-card rounded-2xl p-6 hover-lift">
           <div class="flex items-center gap-3 mb-4">
-            <span class="p-2.5 rounded-xl" style="background: rgba(30, 107, 255, 0.16); color: #1E6BFF;">
+            <span class="p-2.5 rounded-xl" style="background: rgba(255, 90, 78, 0.14); color: #FF5A4E;">
               <i class="fas fa-shield-alt text-xl"></i>
             </span>
-            <h3 class="font-bold text-lg text-white">Réseaux &amp; Sécurité</h3>
+            <h3 class="font-bold text-lg text-[#141B2D]">Réseaux &amp; Sécurité</h3>
           </div>
-          <ul class="space-y-2.5 text-sm text-[#D6DDF0]">
+          <ul class="space-y-2.5 text-sm text-[#141B2D]/85">
             <li class="flex items-start gap-2">
-              <i class="fas fa-check-circle mt-0.5" style="color: #1E6BFF;"></i>
+              <i class="fas fa-check-circle mt-0.5" style="color: #FF5A4E;"></i>
               <span>Configuration d'équipements réseau (routeurs, switchs, points d'accès Wi-Fi)</span>
             </li>
             <li class="flex items-start gap-2">
-              <i class="fas fa-check-circle mt-0.5" style="color: #1E6BFF;"></i>
+              <i class="fas fa-check-circle mt-0.5" style="color: #FF5A4E;"></i>
               <span>Pare-feu &amp; sécurité réseau (pfSense)</span>
             </li>
             <li class="flex items-start gap-2">
-              <i class="fas fa-check-circle mt-0.5" style="color: #1E6BFF;"></i>
+              <i class="fas fa-check-circle mt-0.5" style="color: #FF5A4E;"></i>
               <span>Câblage structuré &amp; montage de racks</span>
             </li>
             <li class="flex items-start gap-2">
-              <i class="fas fa-check-circle mt-0.5" style="color: #1E6BFF;"></i>
+              <i class="fas fa-check-circle mt-0.5" style="color: #FF5A4E;"></i>
               <span>Diagnostic et dépannage de la connectivité Internet</span>
             </li>
           </ul>
@@ -348,22 +344,22 @@
         <!-- Card 2: Systèmes & Serveurs -->
         <div class="glass-card rounded-2xl p-6 hover-lift">
           <div class="flex items-center gap-3 mb-4">
-            <span class="p-2.5 rounded-xl" style="background: rgba(224, 18, 47, 0.16); color: #E0122F;">
+            <span class="p-2.5 rounded-xl" style="background: #141B2D; color: #F4F1EA;">
               <i class="fas fa-server text-xl"></i>
             </span>
-            <h3 class="font-bold text-lg text-white">Systèmes &amp; Serveurs</h3>
+            <h3 class="font-bold text-lg text-[#141B2D]">Systèmes &amp; Serveurs</h3>
           </div>
-          <ul class="space-y-2.5 text-sm text-[#D6DDF0]">
+          <ul class="space-y-2.5 text-sm text-[#141B2D]/85">
             <li class="flex items-start gap-2">
-              <i class="fas fa-check-circle mt-0.5" style="color: #E0122F;"></i>
+              <i class="fas fa-check-circle mt-0.5" style="color: #141B2D;"></i>
               <span>Administration Linux (serveurs DHCP, DNS, SSH, FTP, Web)</span>
             </li>
             <li class="flex items-start gap-2">
-              <i class="fas fa-check-circle mt-0.5" style="color: #E0122F;"></i>
+              <i class="fas fa-check-circle mt-0.5" style="color: #141B2D;"></i>
               <span>Windows Server &amp; Active Directory (utilisateurs, groupes, GPO)</span>
             </li>
             <li class="flex items-start gap-2">
-              <i class="fas fa-check-circle mt-0.5" style="color: #E0122F;"></i>
+              <i class="fas fa-check-circle mt-0.5" style="color: #141B2D;"></i>
               <span>Installation et déploiement des systèmes Windows et Linux</span>
             </li>
           </ul>
@@ -372,26 +368,26 @@
         <!-- Card 3: Cloud, Stockage & Support IT -->
         <div class="glass-card rounded-2xl p-6 hover-lift">
           <div class="flex items-center gap-3 mb-4">
-            <span class="p-2.5 rounded-xl" style="background: rgba(30, 107, 255, 0.16); color: #1E6BFF;">
+            <span class="p-2.5 rounded-xl" style="background: rgba(255, 90, 78, 0.14); color: #FF5A4E;">
               <i class="fas fa-microchip text-xl"></i>
             </span>
-            <h3 class="font-bold text-lg text-white">Cloud, Stockage &amp; Support IT</h3>
+            <h3 class="font-bold text-lg text-[#141B2D]">Cloud, Stockage &amp; Support IT</h3>
           </div>
-          <ul class="space-y-2.5 text-sm text-[#D6DDF0]">
+          <ul class="space-y-2.5 text-sm text-[#141B2D]/85">
             <li class="flex items-start gap-2">
-              <i class="fas fa-check-circle mt-0.5" style="color: #1E6BFF;"></i>
+              <i class="fas fa-check-circle mt-0.5" style="color: #FF5A4E;"></i>
               <span>Administration Microsoft 365 &amp; sauvegarde sur Synology NAS</span>
             </li>
             <li class="flex items-start gap-2">
-              <i class="fas fa-check-circle mt-0.5" style="color: #1E6BFF;"></i>
+              <i class="fas fa-check-circle mt-0.5" style="color: #FF5A4E;"></i>
               <span>Support aux systèmes hôteliers et restauration (PMS / POS)</span>
             </li>
             <li class="flex items-start gap-2">
-              <i class="fas fa-check-circle mt-0.5" style="color: #1E6BFF;"></i>
+              <i class="fas fa-check-circle mt-0.5" style="color: #FF5A4E;"></i>
               <span>Maintenance matérielle et logicielle (PC, imprimantes, PDA)</span>
             </li>
             <li class="flex items-start gap-2">
-              <i class="fas fa-check-circle mt-0.5" style="color: #1E6BFF;"></i>
+              <i class="fas fa-check-circle mt-0.5" style="color: #FF5A4E;"></i>
               <span>Vidéosurveillance IP : installation, configuration et maintenance</span>
             </li>
           </ul>
@@ -400,35 +396,57 @@
     </section>
 
     <!-- ===== EXPÉRIENCES PROFESSIONNELLES (#experience) ===== -->
-    <section id="experience" class="py-16 border-t border-[#1E6BFF]/25">
+    <section id="experience" class="py-16 border-t border-[#141B2D]/15">
       <div class="text-center mb-12">
-        <span class="font-semibold text-sm tracking-widest uppercase" style="color: #E0122F;">
+        <span class="font-bold text-sm tracking-widest uppercase" style="color: #FF5A4E;">
           <i class="fas fa-briefcase mr-2"></i> Expériences Professionnelles
         </span>
-        <h2 class="text-3xl md:text-4xl font-bold mt-2 text-white">Parcours Terrain &amp; Support</h2>
+        <h2 class="text-3xl md:text-4xl font-extrabold mt-2 text-[#141B2D]">Parcours Terrain &amp; Support</h2>
       </div>
 
-      <div class="relative pl-6 ml-4 space-y-10" style="border-left: 2px solid rgba(30, 107, 255, 0.45);">
+      <script>
+        // Fallback handler for experience organization logos
+        function handleExperienceLogoError(imgEl) {
+          try {
+            if (!imgEl) return;
+            const altSources = (imgEl.dataset.altSrc || '').split('|').filter(Boolean);
+            const currentIndex = Number(imgEl.dataset.altIndex || '0');
+            if (currentIndex < altSources.length) {
+              imgEl.dataset.altIndex = String(currentIndex + 1);
+              imgEl.src = altSources[currentIndex];
+              return;
+            }
+            imgEl.classList.add('hidden');
+            if (imgEl.nextElementSibling) {
+              imgEl.nextElementSibling.classList.remove('hidden');
+            }
+          } catch (err) {
+            console.error('Erreur logo expérience :', err);
+          }
+        }
+      </script>
+
+      <div class="relative pl-6 ml-4 space-y-10" style="border-left: 2px solid rgba(20, 27, 45, 0.25);">
         <!-- Item 1: Pluriel Informatique et Communication -->
         <div class="relative">
-          <div class="absolute -left-8 top-1.5 w-4 h-4 rounded-full" style="background: #1E6BFF; border: 3px solid #0B0B0F;"></div>
+          <div class="absolute -left-8 top-1.5 w-4 h-4 rounded-full" style="background: #FF5A4E; border: 3px solid #F4F1EA;"></div>
           <div class="glass-card rounded-2xl p-6 hover-lift">
             <div class="flex flex-wrap justify-between items-start gap-3">
               <div class="flex items-center gap-3.5">
                 <div class="exp-logo-box rounded-xl flex items-center justify-center p-1.5 overflow-hidden">
                   <img src="Logo EXPERIENCES/logo-pluriel.png" alt="Logo Pluriel Informatique et Communication"
-                       onerror="handleExperienceLogoError(this, 'fa-building')" />
-                  <i class="fas fa-building text-lg hidden" style="color: #1E6BFF;"></i>
+                       onerror="handleExperienceLogoError(this)" />
+                  <i class="fas fa-building text-lg hidden" style="color: #141B2D;"></i>
                 </div>
                 <div>
-                  <h3 class="text-xl font-bold text-white">Pluriel Informatique et Communication</h3>
-                  <p class="text-sm font-medium mt-0.5" style="color: #E0122F;">Technicien Support IT &amp; Réseaux · Marrakech</p>
+                  <h3 class="text-xl font-bold text-[#141B2D]">Pluriel Informatique et Communication</h3>
+                  <p class="text-sm font-semibold mt-0.5" style="color: #FF5A4E;">Technicien Support IT &amp; Réseaux · Marrakech</p>
                 </div>
               </div>
-              <span class="text-sm px-3 py-1 rounded-full font-medium"
-                    style="background: rgba(30, 107, 255, 0.16); color: #1E6BFF;">2025 – Aujourd'hui</span>
+              <span class="text-sm px-3 py-1 rounded-full font-bold"
+                    style="background: #141B2D; color: #F4F1EA;">2025 – Aujourd'hui</span>
             </div>
-            <ul class="mt-4 space-y-1.5 text-sm text-[#D6DDF0] list-disc list-inside">
+            <ul class="mt-4 space-y-1.5 text-sm text-[#141B2D]/85 list-disc list-inside">
               <li>Résolution des incidents techniques liés aux systèmes hôteliers et de restauration Pluriel PMS / POS.</li>
               <li>Administration Active Directory (création et gestion des utilisateurs, groupes de sécurité et stratégies GPO).</li>
               <li>Mise en place et gestion des solutions de sauvegarde des données sur serveurs Synology NAS.</li>
@@ -439,24 +457,24 @@
 
         <!-- Item 2: ISTA de Textile et Confection Doudiate (OFPPT) -->
         <div class="relative">
-          <div class="absolute -left-8 top-1.5 w-4 h-4 rounded-full" style="background: #E0122F; border: 3px solid #0B0B0F;"></div>
+          <div class="absolute -left-8 top-1.5 w-4 h-4 rounded-full" style="background: #141B2D; border: 3px solid #F4F1EA;"></div>
           <div class="glass-card rounded-2xl p-6 hover-lift">
             <div class="flex flex-wrap justify-between items-start gap-3">
               <div class="flex items-center gap-3.5">
                 <div class="exp-logo-box exp-logo-box--large rounded-xl flex items-center justify-center p-1.5 overflow-hidden">
                   <img src="Logo EXPERIENCES/OFPPT.PNG.webp" data-alt-src="Logo EXPERIENCES/OFPPT.png|Logo EXPERIENCES/OFPPT.jpg" alt="Logo OFPPT - ISTA Doudiate"
                        onerror="handleExperienceLogoError(this)" />
-                  <i class="fas fa-network-wired text-xl hidden" style="color: #E0122F;"></i>
+                  <i class="fas fa-network-wired text-xl hidden" style="color: #141B2D;"></i>
                 </div>
                 <div>
-                  <h3 class="text-xl font-bold text-white">ISTA de Textile et Confection Doudiate</h3>
-                  <p class="text-sm font-medium mt-0.5" style="color: #1E6BFF;">Stagiaire Infrastructure Réseau · Marrakech</p>
+                  <h3 class="text-xl font-bold text-[#141B2D]">ISTA de Textile et Confection Doudiate</h3>
+                  <p class="text-sm font-semibold mt-0.5 text-[#141B2D]/75">Stagiaire Infrastructure Réseau · Marrakech</p>
                 </div>
               </div>
-              <span class="text-sm px-3 py-1 rounded-full font-medium"
-                    style="background: rgba(224, 18, 47, 0.16); color: #E0122F;">Avr. 2025 – Mai 2025</span>
+              <span class="text-sm px-3 py-1 rounded-full font-bold"
+                    style="background: rgba(255, 90, 78, 0.14); color: #FF5A4E;">Avr. 2025 – Mai 2025</span>
             </div>
-            <ul class="mt-4 space-y-1.5 text-sm text-[#D6DDF0] list-disc list-inside">
+            <ul class="mt-4 space-y-1.5 text-sm text-[#141B2D]/85 list-disc list-inside">
               <li>Installation et déploiement du réseau local (LAN) et de l'accès Internet au sein de l'établissement.</li>
               <li>Installation, paramétrage et mise en service des équipements réseau, routeurs et points d'accès Wi-Fi.</li>
             </ul>
@@ -465,24 +483,24 @@
 
         <!-- Item 3: Institut Spécialisé Industriel (ISIM) -->
         <div class="relative">
-          <div class="absolute -left-8 top-1.5 w-4 h-4 rounded-full" style="background: #1E6BFF; border: 3px solid #0B0B0F;"></div>
+          <div class="absolute -left-8 top-1.5 w-4 h-4 rounded-full" style="background: #FF5A4E; border: 3px solid #F4F1EA;"></div>
           <div class="glass-card rounded-2xl p-6 hover-lift">
             <div class="flex flex-wrap justify-between items-start gap-3">
               <div class="flex items-center gap-3.5">
                 <div class="exp-logo-box exp-logo-box--large rounded-xl flex items-center justify-center p-1.5 overflow-hidden">
                   <img src="Logo EXPERIENCES/OFPPT.PNG.webp" data-alt-src="Logo EXPERIENCES/OFPPT.png|Logo EXPERIENCES/OFPPT.jpg" alt="Logo OFPPT - Institut Spécialisé Industriel (ISIM)"
                        onerror="handleExperienceLogoError(this)" />
-                  <i class="fas fa-shield-halved text-2xl hidden" style="color: #1E6BFF;"></i>
+                  <i class="fas fa-shield-halved text-2xl hidden" style="color: #141B2D;"></i>
                 </div>
                 <div>
-                  <h3 class="text-xl font-bold text-white">Institut Spécialisé Industriel (ISIM)</h3>
-                  <p class="text-sm font-medium mt-0.5" style="color: #E0122F;">Stagiaire Sécurité Réseau &amp; Infrastructure · Marrakech</p>
+                  <h3 class="text-xl font-bold text-[#141B2D]">Institut Spécialisé Industriel (ISIM)</h3>
+                  <p class="text-sm font-semibold mt-0.5" style="color: #FF5A4E;">Stagiaire Sécurité Réseau &amp; Infrastructure · Marrakech</p>
                 </div>
               </div>
-              <span class="text-sm px-3 py-1 rounded-full font-medium"
-                    style="background: rgba(30, 107, 255, 0.16); color: #1E6BFF;">Mars 2025</span>
+              <span class="text-sm px-3 py-1 rounded-full font-bold"
+                    style="background: #141B2D; color: #F4F1EA;">Mars 2025</span>
             </div>
-            <ul class="mt-4 space-y-1.5 text-sm text-[#D6DDF0] list-disc list-inside">
+            <ul class="mt-4 space-y-1.5 text-sm text-[#141B2D]/85 list-disc list-inside">
               <li>Installation et configuration d'une solution de sécurité réseau et pare-feu (pfSense) pour l'établissement.</li>
               <li>Installation, configuration et maintenance des systèmes de vidéosurveillance IP, montage de racks et câblage structuré.</li>
             </ul>
@@ -491,24 +509,24 @@
 
         <!-- Item 4: Centre Hospitalier Universitaire Mohammed VI -->
         <div class="relative">
-          <div class="absolute -left-8 top-1.5 w-4 h-4 rounded-full" style="background: #E0122F; border: 3px solid #0B0B0F;"></div>
+          <div class="absolute -left-8 top-1.5 w-4 h-4 rounded-full" style="background: #141B2D; border: 3px solid #F4F1EA;"></div>
           <div class="glass-card rounded-2xl p-6 hover-lift">
             <div class="flex flex-wrap justify-between items-start gap-3">
               <div class="flex items-center gap-3.5">
                 <div class="exp-logo-box exp-logo-box--large rounded-xl flex items-center justify-center p-1.5 overflow-hidden">
-                  <img src="Logo EXPERIENCES/wNN-y6oF_400x400.jpg" data-alt-src="Logo EXPERIENCES/PALM PLAZA.png|Logo EXPERIENCES/PALM PLAZA_2.png" alt="Logo avec palmier - CHU Mohammed VI"
+                  <img src="Logo EXPERIENCES/wNN-y6oF_400x400.jpg" data-alt-src="Logo EXPERIENCES/PALM PLAZA.png|Logo EXPERIENCES/PALM PLAZA_2.png" alt="Logo CHU Mohammed VI"
                        onerror="handleExperienceLogoError(this)" />
-                  <i class="fas fa-hospital text-2xl hidden" style="color: #E0122F;"></i>
+                  <i class="fas fa-hospital text-2xl hidden" style="color: #141B2D;"></i>
                 </div>
                 <div>
-                  <h3 class="text-xl font-bold text-white">Centre Hospitalier Universitaire Mohammed VI</h3>
-                  <p class="text-sm font-medium mt-0.5" style="color: #1E6BFF;">Stagiaire Support Informatique · Marrakech</p>
+                  <h3 class="text-xl font-bold text-[#141B2D]">Centre Hospitalier Universitaire Mohammed VI</h3>
+                  <p class="text-sm font-semibold mt-0.5 text-[#141B2D]/75">Stagiaire Support Informatique · Marrakech</p>
                 </div>
               </div>
-              <span class="text-sm px-3 py-1 rounded-full font-medium"
-                    style="background: rgba(224, 18, 47, 0.16); color: #E0122F;">Mars 2024</span>
+              <span class="text-sm px-3 py-1 rounded-full font-bold"
+                    style="background: rgba(255, 90, 78, 0.14); color: #FF5A4E;">Mars 2024</span>
             </div>
-            <ul class="mt-4 space-y-1.5 text-sm text-[#D6DDF0] list-disc list-inside">
+            <ul class="mt-4 space-y-1.5 text-sm text-[#141B2D]/85 list-disc list-inside">
               <li>Installation et déploiement des systèmes d'exploitation (Windows, Linux) sur les postes de travail.</li>
               <li>Maintenance préventive, diagnostic et résolution des pannes matérielles et logicielles du parc informatique.</li>
             </ul>
@@ -518,685 +536,465 @@
     </section>
 
     <!-- ===== PROJETS & DOCUMENTATION (#projects) ===== -->
-    <section id="projects" class="py-16 border-t border-[#1E6BFF]/25">
+    <section id="projects" class="py-16 border-t border-[#141B2D]/15">
       <div class="text-center mb-12">
-        <span class="font-semibold text-sm tracking-widest uppercase" style="color: #1E6BFF;">
+        <span class="font-bold text-sm tracking-widest uppercase" style="color: #FF5A4E;">
           <i class="fas fa-folder-open mr-2"></i> Projets &amp; Documentation
         </span>
-        <h2 class="text-3xl md:text-4xl font-bold mt-2 text-white">Mise en service d’un NAS Synology DS223</h2>
-        <p class="text-[#C2CADB] mt-3 max-w-2xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-extrabold mt-2 text-[#141B2D]">Mise en service d’un NAS Synology DS223</h2>
+        <p class="text-[#141B2D]/75 mt-3 max-w-2xl mx-auto">
           Documentation illustrée, étape par étape, de l’installation d’un serveur de stockage réseau.
         </p>
       </div>
 
       <div class="grid lg:grid-cols-2 gap-6">
-        <!-- Carte française -->
+        <!-- French project documentation card (four removed badges omitted) -->
         <div class="glass-card rounded-2xl p-6 hover-lift flex flex-col">
           <div class="flex items-center gap-3 mb-4">
-            <span class="p-2.5 rounded-xl" style="background: rgba(224, 18, 47, 0.16); color: #E0122F;">
+            <span class="p-2.5 rounded-xl" style="background: rgba(255, 90, 78, 0.14); color: #FF5A4E;">
               <i class="fas fa-file-pdf text-xl"></i>
             </span>
             <div>
-              <h3 class="font-bold text-lg text-white">Installation et configuration d’un Synology DS223</h3>
-              <p class="text-xs text-[#C2CADB]">PDF · 29 pages · captures d’écran de chaque étape</p>
+              <h3 class="font-bold text-lg text-[#141B2D]">Installation et configuration d’un Synology DS223</h3>
+              <p class="text-xs text-[#141B2D]/70">PDF · 29 pages · captures d’écran de chaque étape</p>
             </div>
           </div>
 
-          <p class="text-sm text-[#D6DDF0] leading-relaxed">
+          <p class="text-sm text-[#141B2D]/85 leading-relaxed">
             Mise en service d’un NAS Synology DS223 à 2 baies équipé de deux disques Seagate IronWolf 4 To, du déballage jusqu’à une interface DSM opérationnelle.
           </p>
 
-          <ul class="mt-4 space-y-2.5 text-sm text-[#D6DDF0]">
+          <ul class="mt-4 space-y-2.5 text-sm text-[#141B2D]/85">
             <li class="flex items-start gap-2">
-              <i class="fas fa-check-circle mt-0.5" style="color: #1E6BFF;"></i>
+              <i class="fas fa-check-circle mt-0.5" style="color: #FF5A4E;"></i>
               <span>Découverte du NAS sur le réseau (Synology Assistant, Web Assistant)</span>
             </li>
             <li class="flex items-start gap-2">
-              <i class="fas fa-check-circle mt-0.5" style="color: #1E6BFF;"></i>
+              <i class="fas fa-check-circle mt-0.5" style="color: #FF5A4E;"></i>
               <span>Installation de DSM 7.4 avec confirmation de l’effacement des disques</span>
             </li>
             <li class="flex items-start gap-2">
-              <i class="fas fa-check-circle mt-0.5" style="color: #1E6BFF;"></i>
+              <i class="fas fa-check-circle mt-0.5" style="color: #FF5A4E;"></i>
               <span>Compte administrateur, mot de passe fort et mises à jour automatiques</span>
             </li>
             <li class="flex items-start gap-2">
-              <i class="fas fa-check-circle mt-0.5" style="color: #1E6BFF;"></i>
+              <i class="fas fa-check-circle mt-0.5" style="color: #FF5A4E;"></i>
               <span>Groupe de stockage RAID 1 et volume Btrfs (≈ 3,6 To utilisables)</span>
             </li>
           </ul>
 
-          <div class="mt-4 flex flex-wrap gap-2 text-xs text-white">
-            <span class="px-3 py-1 rounded-full" style="background: rgba(30, 107, 255, 0.14); border: 1px solid rgba(30, 107, 255, 0.35);">Synology DS223</span>
-            <span class="px-3 py-1 rounded-full" style="background: rgba(224, 18, 47, 0.14); border: 1px solid rgba(224, 18, 47, 0.35);">DSM 7.4</span>
-            <span class="px-3 py-1 rounded-full" style="background: rgba(30, 107, 255, 0.14); border: 1px solid rgba(30, 107, 255, 0.35);">RAID 1</span>
-            <span class="px-3 py-1 rounded-full" style="background: rgba(224, 18, 47, 0.14); border: 1px solid rgba(224, 18, 47, 0.35);">Btrfs</span>
-          </div>
-
           <div class="mt-auto pt-6 flex flex-wrap gap-3 text-sm">
             <a href="Installation_Synology_DS223.pdf" target="_blank" rel="noopener noreferrer"
-               class="font-semibold px-5 py-3 rounded-xl transition flex items-center gap-2"
-               style="background: #E0122F; color: #ffffff;">
+               class="font-bold px-5 py-3 rounded-xl transition flex items-center gap-2 hover:brightness-110"
+               style="background: #FF5A4E; color: #FFFFFF;">
               <i class="fas fa-up-right-from-square"></i> Consulter le PDF
             </a>
             <a href="Installation_Synology_DS223.pdf" download
-               class="font-medium px-5 py-3 rounded-xl transition flex items-center gap-2 text-white"
-               style="background: rgba(30, 107, 255, 0.16); border: 1px solid rgba(30, 107, 255, 0.45);">
-              <i class="fas fa-download" style="color: #1E6BFF;"></i> Télécharger
+               class="font-semibold px-5 py-3 rounded-xl transition flex items-center gap-2 hover:border-[#FF5A4E]"
+               style="background: #141B2D; color: #F4F1EA; border: 1px solid #141B2D;">
+              <i class="fas fa-download" style="color: #FF5A4E;"></i> Télécharger
             </a>
             <button id="pdfToggleBtn" type="button" aria-expanded="false" aria-controls="pdfPreviewWrap"
-                    class="font-medium px-5 py-3 rounded-xl transition flex items-center gap-2 text-white cursor-pointer"
-                    style="background: #0B0B0F; border: 1px solid rgba(30, 107, 255, 0.45);">
-              <i class="fas fa-eye" style="color: #1E6BFF;"></i> <span id="pdfToggleLabel">Aperçu intégré</span>
+                    class="font-semibold px-5 py-3 rounded-xl transition flex items-center gap-2 text-[#141B2D] hover:border-[#FF5A4E] hover:text-[#FF5A4E] cursor-pointer"
+                    style="background: #F4F1EA; border: 1px solid rgba(20, 27, 45, 0.25);">
+              <i class="fas fa-eye" style="color: #FF5A4E;"></i>
+              <span id="pdfToggleLabel">Aperçu intégré</span>
             </button>
           </div>
         </div>
 
-        <!-- Carte arabe -->
-        <div class="glass-card rounded-2xl p-6 hover-lift" style="border-right: 3px solid #E0122F;">
+        <!-- Arabic project documentation card -->
+        <div class="glass-card rounded-2xl p-6 hover-lift" style="border-right: 4px solid #FF5A4E;">
           <div class="flex items-center justify-between gap-3 mb-1">
-            <h3 class="font-bold text-lg text-white flex items-center gap-2">
-              <i class="fas fa-language" style="color: #E0122F;"></i> Explication en arabe
+            <h3 class="font-bold text-lg text-[#141B2D] flex items-center gap-2">
+              <i class="fas fa-language" style="color: #FF5A4E;"></i> Explication en arabe
             </h3>
-            <span lang="ar" dir="rtl" class="arabic-text text-xs px-3 py-1 rounded-full font-medium"
-                  style="background: rgba(224, 18, 47, 0.16); color: #E0122F;">شرح بالعربية</span>
+            <span lang="ar" dir="rtl" class="arabic-text text-xs px-3 py-1 rounded-full font-bold"
+                  style="background: rgba(255, 90, 78, 0.14); color: #FF5A4E;">شرح بالعربية</span>
           </div>
-          <p class="text-xs text-[#C2CADB] mb-4">Version arabe de la présentation du projet, pour les lecteurs arabophones.</p>
+          <p class="text-xs text-[#141B2D]/70 mb-4">Version arabe de la présentation du projet, pour les lecteurs arabophones.</p>
 
-          <div lang="ar" dir="rtl" class="arabic-text space-y-4 text-[15px] text-[#D6DDF0]">
-            <p>فـإطار هندسة الشبكات وإدارة الأنظمة (Network &amp; Systems Administration)، كتلعب أنظمة التخزين الشبكي (NAS) دور مهم فـحماية البيانات وإدارة النسخ الاحتياطي (Backup)، ومشاركة الملفات فـبيئة العمل بأعلى مستويات الأمان والكفاءة.</p>
-            <p>غدي نبارطاجي معكم توثيق سريع لمراحل تهيئة وإعداد جهاز DS223 وتثبيت نظام التشغيل ديالو DiskStation Manager (DSM) من البداية.</p>
-            <p>العملية بدات أولاً بمرحلة الاكتشاف عبر أداة Synology Assistant باش نسكانيو الريزو (Network) ونحددو عنوان الـ IP ديال السيرفر الجديد لي كان طالع فالحالة ديالو «غير مثبت» (Non installé)، ومن بعد انتقلنا للمتصفح عبر (Web Assistant) باش يبدا معالج الإعداد وتحميل آخر نسخة مستقرة من نظام الـ DSM نيشان من السيرفرات ديال Synology.</p>
-            <p>موراها دزنا لخطوة حماية وتهيئة الأقراص (Storage &amp; Security) وفورماتينا الديسك 1 و 2 مع تفعيل ميزة الأمان الذكية لي كتطلب منك تكتب موديل الجهاز يدوياً باش تفادى أي مسح لبيانات أخرى بالغلط، ليدخل السيرفر بعدها فـ مرحلة التثبيت التلقائي ويدير (Redémarrage) باش يثبت الحزم والخدمات المدمجة (Integrated Packages).</p>
-            <p>وفالختام، تمت إدارة الحماية والوصول بنجاح عبر إنشاء حساب المسؤول (Administrator) وتعيين كلمة مرور قوية مع ضبط التحديثات الأمنية التلقائية لضمان استقرار السيستم واستمرارية العمل؛ والنتيجة هي بنية تحتية للتخزين واجدة دابا 100% ونقية، ومستعدة لاستضافة البيانات الحساسة وإدارتها بأفضل الطرق التقنية.</p>
+          <div lang="ar" dir="rtl" class="arabic-text space-y-4 text-[15px] text-[#141B2D]/90">
+            <p>
+              في إطار هندسة البنية التحتية والتخزين الشبكي، يوثق هذا الدليل العملي جميع مراحل تركيب وتهيئة خادم التخزين <strong class="text-[#141B2D]">Synology DS223</strong> المزوّد بقرصين صلبين <strong class="text-[#141B2D]">Seagate IronWolf 4 To</strong>، بدءاً من الإعداد الفيزيائي واكتشاف الجهاز على الشبكة المحلية، وصولاً إلى تثبيت نظام التشغيل <strong class="text-[#141B2D]">DSM 7.4</strong> وتأمين حساب المدير.
+            </p>
+            <p>
+              كما يشمل المشروع إنشاء مجموعة تخزين بمصفوفة <strong style="color: #FF5A4E;">RAID 1</strong> لضمان حماية البيانات وتكرارها الآلي، وتهيئة نظام الملفات <strong style="color: #FF5A4E;">Btrfs</strong> لتوفير مساحة تخزين موثوقة ومستقرة وجاهزة للاستخدام المؤسسي.
+            </p>
           </div>
         </div>
       </div>
 
-      <!-- Aperçu intégré du PDF (chargé uniquement au clic) -->
-      <div id="pdfPreviewWrap" class="hidden mt-6">
-        <div class="glass-card rounded-2xl overflow-hidden relative">
-          <iframe id="pdfFrame" title="Aperçu du PDF : installation du Synology DS223"
-                  data-src="Installation_Synology_DS223.pdf#view=FitH"
-                  class="w-full" style="height: 75vh; min-height: 420px; border: 0; background: #ffffff;"></iframe>
-          <!-- Friendly sandbox notice when Installation_Synology_DS223.pdf is not hosted locally -->
-          <div id="pdfFallbackNotice" class="hidden p-6 sm:p-8 text-center bg-[#12121A] border-t border-[#1E6BFF]/25">
-            <div class="w-12 h-12 rounded-2xl mx-auto mb-3 flex items-center justify-center"
-                 style="background: rgba(30, 107, 255, 0.16); color: #1E6BFF;">
-              <i class="fas fa-file-pdf text-xl"></i>
-            </div>
-            <h4 class="text-base font-bold text-white">Aperçu local du fichier PDF indisponible dans cet environnement</h4>
-            <p class="text-sm text-[#C2CADB] mt-2 max-w-xl mx-auto leading-relaxed">
-              Le fichier <code class="text-[#1E6BFF]">Installation_Synology_DS223.pdf</code> n’est pas présent dans ce bac à sable d’aperçu. Une fois publié à côté de <code class="text-white">index.html</code> sur GitHub / Vercel, l’aperçu intégré, l’ouverture directe et le téléchargement fonctionneront automatiquement.
-            </p>
-            <div class="mt-4 flex flex-wrap justify-center gap-3 text-sm">
-              <a href="Installation_Synology_DS223.pdf" target="_blank" rel="noopener noreferrer"
-                 class="font-semibold px-4 py-2.5 rounded-xl transition inline-flex items-center gap-2"
-                 style="background: #E0122F; color: #ffffff;">
-                <i class="fas fa-up-right-from-square"></i> Ouvrir Installation_Synology_DS223.pdf
+      <!-- Lazy-loaded embedded PDF preview panel -->
+      <div id="pdfPreviewWrap" class="hidden mt-6 glass-card rounded-2xl overflow-hidden border border-[#141B2D]/20">
+        <div class="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3" style="background: #141B2D; color: #F4F1EA;">
+          <div class="flex items-center gap-2.5 text-sm font-semibold">
+            <i class="fas fa-file-pdf" style="color: #FF5A4E;"></i>
+            <span>Aperçu intégré : Installation_Synology_DS223.pdf (29 pages)</span>
+          </div>
+          <a href="Installation_Synology_DS223.pdf" target="_blank" rel="noopener noreferrer"
+             class="text-xs font-bold px-3 py-1.5 rounded-lg transition hover:brightness-110"
+             style="background: #FF5A4E; color: #FFFFFF;">
+            <i class="fas fa-up-right-from-square mr-1"></i> Ouvrir dans un onglet
+          </a>
+        </div>
+
+        <div class="bg-[#141B2D]/5 p-4">
+          <iframe id="pdfFrame" data-src="Installation_Synology_DS223.pdf" title="Aperçu du PDF Installation Synology DS223"
+                  class="w-full h-[520px] rounded-xl bg-white border border-[#141B2D]/15"></iframe>
+
+          <div id="pdfFallbackNotice" class="hidden p-6 sm:p-8 bg-white rounded-xl border border-[#141B2D]/15 text-[#141B2D] space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#141B2D]/10 pb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider" style="color: #FF5A4E;">Aperçu hors-ligne / Sommaire du Guide</span>
+                <h4 class="text-xl font-extrabold text-[#141B2D] mt-1">Déploiement &amp; Configuration Synology DS223 (DSM 7.4)</h4>
+                <p class="text-xs text-[#141B2D]/70 mt-1">Le fichier PDF local est accessible directement via le bouton de téléchargement ou d'ouverture.</p>
+              </div>
+              <a href="Installation_Synology_DS223.pdf" download
+                 class="text-xs font-bold px-4 py-2.5 rounded-xl text-white"
+                 style="background: #FF5A4E;">
+                <i class="fas fa-download mr-1.5"></i> Télécharger le PDF
               </a>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+              <div class="p-4 rounded-xl bg-[#F4F1EA]">
+                <span class="font-extrabold text-xs" style="color: #FF5A4E;">ÉTAPE 01 · PAGES 1–6</span>
+                <h5 class="font-bold mt-1">Montage &amp; Détection</h5>
+                <p class="text-xs text-[#141B2D]/75 mt-1">Installation des 2 disques Seagate IronWolf 4 To et repérage via Web Assistant.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-[#F4F1EA]">
+                <span class="font-extrabold text-xs" style="color: #FF5A4E;">ÉTAPE 02 · PAGES 7–14</span>
+                <h5 class="font-bold mt-1">Installation DSM 7.4</h5>
+                <p class="text-xs text-[#141B2D]/75 mt-1">Installation du système DiskStation Manager et initialisation des disques.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-[#F4F1EA]">
+                <span class="font-extrabold text-xs" style="color: #FF5A4E;">ÉTAPE 03 · PAGES 15–21</span>
+                <h5 class="font-bold mt-1">Sécurité &amp; Compte Admin</h5>
+                <p class="text-xs text-[#141B2D]/75 mt-1">Création du compte administrateur dédié et planification des mises à jour.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-[#F4F1EA]">
+                <span class="font-extrabold text-xs" style="color: #FF5A4E;">ÉTAPE 04 · PAGES 22–29</span>
+                <h5 class="font-bold mt-1">Stockage RAID 1 &amp; Btrfs</h5>
+                <p class="text-xs text-[#141B2D]/75 mt-1">Création du groupe de stockage miroir RAID 1 et du volume partagé Btrfs (3,6 To).</p>
+              </div>
             </div>
           </div>
         </div>
-        <p class="text-xs text-[#C2CADB] mt-2 text-center">
-          Sur mobile, l’aperçu peut n’afficher que la première page : utilisez « Consulter le PDF ».
-        </p>
       </div>
     </section>
 
-    <!-- ===== DIPLÔMES ET FORMATIONS (#education) ===== -->
-    <section id="education" class="py-16 border-t border-[#1E6BFF]/25">
+    <!-- ===== FORMATION (#education) ===== -->
+    <section id="education" class="py-16 border-t border-[#141B2D]/15">
       <div class="text-center mb-12">
-        <span class="font-semibold text-sm tracking-widest uppercase" style="color: #1E6BFF;">
-          <i class="fas fa-graduation-cap mr-2"></i> Diplômes et Formations
+        <span class="font-bold text-sm tracking-widest uppercase" style="color: #FF5A4E;">
+          <i class="fas fa-graduation-cap mr-2"></i> Formation Académique
         </span>
-        <h2 class="text-3xl md:text-4xl font-bold mt-2 text-white">Formation Académique</h2>
+        <h2 class="text-3xl md:text-4xl font-extrabold mt-2 text-[#141B2D]">Diplômes &amp; Parcours</h2>
       </div>
 
       <div class="grid md:grid-cols-2 gap-6">
         <div class="glass-card rounded-2xl p-6 hover-lift">
-          <div class="flex items-start justify-between gap-2">
-            <div class="flex items-center gap-3">
-              <i class="fas fa-server text-2xl" style="color: #1E6BFF;"></i>
-              <div>
-                <h3 class="font-bold text-white">Technicien Spécialisé en Infrastructure Digitale</h3>
-                <p class="text-sm text-[#C2CADB]">ISTA NTIC SYBA, Marrakech</p>
-              </div>
-            </div>
-            <span class="text-xs px-2.5 py-1 rounded-full whitespace-nowrap font-medium"
-                  style="background: rgba(30, 107, 255, 0.16); color: #1E6BFF;">2022–2025</span>
-          </div>
-          <p class="text-sm text-[#D6DDF0] mt-3 leading-relaxed">
-            Conception, mise en place et gestion des réseaux informatiques, sécurisation des systèmes et serveurs, diagnostic et support infrastructure.
-          </p>
+          <span class="text-xs font-bold px-3 py-1 rounded-full" style="background: #141B2D; color: #F4F1EA;">2023 – 2025</span>
+          <h3 class="text-lg font-bold text-[#141B2D] mt-3">Technicien Spécialisé en Infrastructure Digitale</h3>
+          <p class="text-sm font-semibold mt-1" style="color: #FF5A4E;">OFPPT · Marrakech</p>
+          <p class="text-sm text-[#141B2D]/80 mt-3">Administration des réseaux informatiques, systèmes Windows/Linux, virtualisation, sécurité périmétrique et cloud computing.</p>
         </div>
 
         <div class="glass-card rounded-2xl p-6 hover-lift">
-          <div class="flex items-start justify-between gap-2">
-            <div class="flex items-center gap-3">
-              <i class="fas fa-flask text-2xl" style="color: #E0122F;"></i>
-              <div>
-                <h3 class="font-bold text-white">Baccalauréat en Sciences Physiques</h3>
-                <p class="text-sm text-[#C2CADB]">Lycée Qualifiant Koutoubia, Marrakech</p>
-              </div>
-            </div>
-            <span class="text-xs px-2.5 py-1 rounded-full whitespace-nowrap font-medium"
-                  style="background: rgba(224, 18, 47, 0.16); color: #E0122F;">2021–2022</span>
-          </div>
-          <p class="text-sm text-[#D6DDF0] mt-3 leading-relaxed">
-            Bases solides en raisonnement analytique et résolution méthodique des problématiques techniques.
+          <span class="text-xs font-bold px-3 py-1 rounded-full" style="background: rgba(255, 90, 78, 0.14); color: #FF5A4E;">Baccalauréat</span>
+          <h3 class="text-lg font-bold text-[#141B2D] mt-3">Baccalauréat Sciences Physiques</h3>
+          <p class="text-sm font-semibold mt-1 text-[#141B2D]/75">Marrakech, Maroc</p>
+          <p class="text-sm text-[#141B2D]/80 mt-3">Bases solides en mathématiques, physique appliquée et méthodologie analytique de résolution de problèmes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LANGUES (#languages) ===== -->
+    <section id="languages" class="py-16 border-t border-[#141B2D]/15">
+      <div class="text-center mb-12">
+        <span class="font-bold text-sm tracking-widest uppercase" style="color: #FF5A4E;">
+          <i class="fas fa-globe mr-2"></i> Langues
+        </span>
+        <h2 class="text-3xl md:text-4xl font-extrabold mt-2 text-[#141B2D]">Compétences Linguistiques</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+        <div class="glass-card rounded-2xl p-6 text-center hover-lift">
+          <h3 class="font-bold text-lg text-[#141B2D]">Arabe</h3>
+          <p class="text-sm font-bold mt-1" style="color: #FF5A4E;">Langue maternelle</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 text-center hover-lift">
+          <h3 class="font-bold text-lg text-[#141B2D]">Français</h3>
+          <p class="text-sm font-semibold mt-1 text-[#141B2D]/75">Courant (Professionnel)</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 text-center hover-lift">
+          <h3 class="font-bold text-lg text-[#141B2D]">Anglais</h3>
+          <p class="text-sm font-semibold mt-1 text-[#141B2D]/75">Technique &amp; Professionnel</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PARTENAIRES (#partners) — Continuous Horizontal Marquee ===== -->
+    <section id="partners" class="py-16 border-t border-[#141B2D]/15">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-bold text-sm tracking-widest uppercase" style="color: #FF5A4E;">
+            <i class="fas fa-handshake mr-2"></i> Partenaires &amp; Références
+          </span>
+          <h2 class="text-3xl md:text-4xl font-extrabold mt-2 text-[#141B2D]">Établissements &amp; Environnements Accompagnés</h2>
+          <p class="text-sm text-[#141B2D]/75 mt-2">
+            Support IT, réseaux, sécurité pfSense, vidéosurveillance IP et systèmes hôteliers / restauration.
           </p>
         </div>
-      </div>
-    </section>
 
-    <!-- ===== LANGUES & ATOUTS (#languages) ===== -->
-    <section id="languages" class="py-14 border-t border-[#1E6BFF]/25">
-      <div class="text-center mb-10">
-        <span class="font-semibold text-sm tracking-widest uppercase" style="color: #E0122F;">
-          <i class="fas fa-language mr-2"></i> Langues &amp; Atouts
-        </span>
-        <h2 class="text-3xl font-bold mt-2 text-white">Langues &amp; Qualités Professionnelles</h2>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        <div class="glass-card rounded-2xl p-6">
-          <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">
-            <i class="fas fa-globe" style="color: #1E6BFF;"></i> Langues
-          </h3>
-          <div class="space-y-3 text-sm">
-            <div class="flex items-center justify-between px-4 py-2.5 rounded-xl"
-                 style="background: rgba(11, 11, 15, 0.85); border: 1px solid rgba(30, 107, 255, 0.3);">
-              <span class="font-medium text-white">Arabe</span>
-              <span class="text-xs font-semibold px-3 py-1 rounded-full"
-                    style="background: rgba(30, 107, 255, 0.18); color: #1E6BFF;">Langue maternelle</span>
-            </div>
-            <div class="flex items-center justify-between px-4 py-2.5 rounded-xl"
-                 style="background: rgba(11, 11, 15, 0.85); border: 1px solid rgba(30, 107, 255, 0.3);">
-              <span class="font-medium text-white">Français</span>
-              <span class="text-xs font-semibold px-3 py-1 rounded-full"
-                    style="background: rgba(224, 18, 47, 0.18); color: #E0122F;">Niveau intermédiaire</span>
-            </div>
-            <div class="flex items-center justify-between px-4 py-2.5 rounded-xl"
-                 style="background: rgba(11, 11, 15, 0.85); border: 1px solid rgba(30, 107, 255, 0.3);">
-              <span class="font-medium text-white">Anglais</span>
-              <span class="text-xs font-semibold px-3 py-1 rounded-full"
-                    style="background: rgba(30, 107, 255, 0.18); color: #1E6BFF;">Niveau intermédiaire</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="glass-card rounded-2xl p-6">
-          <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">
-            <i class="fas fa-user-check" style="color: #E0122F;"></i> Points Forts
-          </h3>
-          <div class="flex flex-wrap gap-2.5 text-sm">
-            <span class="px-3.5 py-2 rounded-full text-white flex items-center gap-2"
-                  style="background: rgba(30, 107, 255, 0.14); border: 1px solid rgba(30, 107, 255, 0.35);">
-              <i class="fas fa-check" style="color: #1E6BFF;"></i> Rigueur &amp; fiabilité
-            </span>
-            <span class="px-3.5 py-2 rounded-full text-white flex items-center gap-2"
-                  style="background: rgba(224, 18, 47, 0.14); border: 1px solid rgba(224, 18, 47, 0.35);">
-              <i class="fas fa-check" style="color: #E0122F;"></i> Réactivité &amp; écoute
-            </span>
-            <span class="px-3.5 py-2 rounded-full text-white flex items-center gap-2"
-                  style="background: rgba(30, 107, 255, 0.14); border: 1px solid rgba(30, 107, 255, 0.35);">
-              <i class="fas fa-check" style="color: #1E6BFF;"></i> Analyse rapide des incidents
-            </span>
-            <span class="px-3.5 py-2 rounded-full text-white flex items-center gap-2"
-                  style="background: rgba(224, 18, 47, 0.14); border: 1px solid rgba(224, 18, 47, 0.35);">
-              <i class="fas fa-check" style="color: #E0122F;"></i> Esprit d'équipe
-            </span>
-            <span class="px-3.5 py-2 rounded-full text-white flex items-center gap-2"
-                  style="background: rgba(30, 107, 255, 0.14); border: 1px solid rgba(30, 107, 255, 0.35);">
-              <i class="fas fa-check" style="color: #1E6BFF;"></i> Accompagnement terrain
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== PARTENAIRES & INTERVENTIONS HÔTELIÈRES (#partners) ===== -->
-    <section id="partners" class="py-16 border-t border-[#1E6BFF]/25">
-      <div class="text-center mb-12">
-        <span class="font-semibold text-sm tracking-widest uppercase" style="color: #1E6BFF;">
-          <i class="fas fa-hotel mr-2"></i> Partenaires &amp; Interventions
-        </span>
-        <h2 class="text-3xl md:text-4xl font-bold mt-2 text-white">Établissements Hôteliers Accompagnés</h2>
-        <p class="text-[#C2CADB] mt-3 max-w-2xl mx-auto">
-          Interventions techniques IT, réseau, support PMS/POS et maintenance sur site à Marrakech et hors Marrakech.
-        </p>
-      </div>
-
-      <!-- Animated Marquee Track (duplicated items create seamless loop) -->
-      <div class="partners-marquee-wrap relative overflow-hidden py-2 rounded-3xl">
-        <div id="partnersTrack" class="partners-track gap-5">
-          <!-- Set 1: Hôtels & Établissements Partenaires (upload files inside "partners/" folder on GitHub) -->
-          <div class="glass-card rounded-2xl p-5 hover-lift flex flex-col items-center justify-between text-center gap-3 w-64 sm:w-72 shrink-0">
-            <div class="partner-logo-box w-full rounded-xl flex items-center justify-center px-4 py-3 overflow-hidden">
-              <img src="partners/Anezi.png" data-alt-src="partners/Anezi_2.png" alt="Logo Anezi Tower Hotel &amp; Apartments"
-                   class="object-contain"
-                   onerror="handlePartnerLogoError(this)" />
-              <span class="hidden text-xs font-bold tracking-wide text-[#0B0B0F]">ANEZI TOWER</span>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">Anezi Tower Hotel</h3>
-              <p class="text-xs text-[#C2CADB] mt-0.5"><i class="fas fa-map-pin mr-1" style="color: #E0122F;"></i> Agadir</p>
-            </div>
-          </div>
-
-          <div class="glass-card rounded-2xl p-5 hover-lift flex flex-col items-center justify-between text-center gap-3 w-64 sm:w-72 shrink-0">
-            <div class="partner-logo-box w-full rounded-xl flex items-center justify-center px-4 py-3 overflow-hidden">
-              <img src="partners/bfk.png" alt="Logo BFK"
-                   class="object-contain"
-                   onerror="handlePartnerLogoError(this)" />
-              <span class="hidden text-xs font-bold tracking-wide text-[#0B0B0F]">BFK</span>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">BFK</h3>
-              <p class="text-xs text-[#C2CADB] mt-0.5"><i class="fas fa-map-pin mr-1" style="color: #1E6BFF;"></i> Maroc</p>
-            </div>
-          </div>
-
-          <div class="glass-card rounded-2xl p-5 hover-lift flex flex-col items-center justify-between text-center gap-3 w-64 sm:w-72 shrink-0">
-            <div class="partner-logo-box w-full rounded-xl flex items-center justify-center px-4 py-3 overflow-hidden">
-              <img src="partners/cesar hotel.jpg" data-alt-src="partners/cesar-hotel.jpg|partners/cesar hotel_2.jpg" alt="Logo Cesar Resort &amp; Spa"
-                   class="object-contain"
-                   onerror="handlePartnerLogoError(this)" />
-              <span class="hidden text-xs font-bold tracking-wide text-[#0B0B0F]">CESAR RESORT &amp; SPA</span>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">Cesar Resort &amp; Spa</h3>
-              <p class="text-xs text-[#C2CADB] mt-0.5"><i class="fas fa-map-pin mr-1" style="color: #1E6BFF;"></i> Tanger</p>
-            </div>
-          </div>
-
-          <div class="glass-card rounded-2xl p-5 hover-lift flex flex-col items-center justify-between text-center gap-3 w-64 sm:w-72 shrink-0">
-            <div class="partner-logo-box w-full rounded-xl flex items-center justify-center px-4 py-3 overflow-hidden">
-              <img src="partners/ES SAADI.jpg" alt="Logo Es Saadi Marrakech Resort"
-                   class="object-contain"
-                   onerror="handlePartnerLogoError(this)" />
-              <span class="hidden text-xs font-bold tracking-wide text-[#0B0B0F]">ES SAADI RESORT</span>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">Es Saadi Marrakech Resort</h3>
-              <p class="text-xs text-[#C2CADB] mt-0.5"><i class="fas fa-map-pin mr-1" style="color: #1E6BFF;"></i> Marrakech</p>
-            </div>
-          </div>
-
-          <div class="glass-card rounded-2xl p-5 hover-lift flex flex-col items-center justify-between text-center gap-3 w-64 sm:w-72 shrink-0">
-            <div class="partner-logo-box w-full rounded-xl !bg-[#050507] flex items-center justify-center px-4 py-3 overflow-hidden">
-              <img src="partners/LA RENAISSANCE.png" data-alt-src="partners/LA-RENAISSANCE.png|partners/LA RENAISSANCE_2.png" alt="Logo Hôtel La Renaissance Marrakech"
-                   class="object-contain"
-                   onerror="handlePartnerLogoError(this)" />
-              <span class="hidden text-xs font-bold tracking-wide text-[#D4B475]">HOTEL LA RENAISSANCE</span>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">Hôtel La Renaissance</h3>
-              <p class="text-xs text-[#C2CADB] mt-0.5"><i class="fas fa-map-pin mr-1" style="color: #1E6BFF;"></i> Marrakech</p>
-            </div>
-          </div>
-
-          <div class="glass-card rounded-2xl p-5 hover-lift flex flex-col items-center justify-between text-center gap-3 w-64 sm:w-72 shrink-0">
-            <div class="partner-logo-box w-full rounded-xl !bg-[#665649] flex items-center justify-center px-4 py-3 overflow-hidden">
-              <img src="partners/le lido.jpg" data-alt-src="partners/le-lido.jpg|partners/le lido_2.jpg" alt="Logo Hôtel Le Lido Thalasso &amp; Spa Casablanca"
-                   class="object-contain"
-                   onerror="handlePartnerLogoError(this)" />
-              <span class="hidden text-xs font-bold tracking-wide text-white">LE LIDO THALASSO &amp; SPA</span>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">Le Lido Thalasso &amp; Spa</h3>
-              <p class="text-xs text-[#C2CADB] mt-0.5"><i class="fas fa-map-pin mr-1" style="color: #E0122F;"></i> Casablanca</p>
-            </div>
-          </div>
-
-          <div class="glass-card rounded-2xl p-5 hover-lift flex flex-col items-center justify-between text-center gap-3 w-64 sm:w-72 shrink-0">
-            <div class="partner-logo-box w-full rounded-xl flex items-center justify-center px-4 py-3 overflow-hidden">
-              <img src="partners/MOGADOR HOTEL.png" alt="Logo Mogador Hotels &amp; Resorts"
-                   class="object-contain"
-                   onerror="handlePartnerLogoError(this)" />
-              <span class="hidden text-xs font-bold tracking-wide text-[#0B0B0F]">MOGADOR HOTELS</span>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">Mogador Hotels &amp; Resorts</h3>
-              <p class="text-xs text-[#C2CADB] mt-0.5"><i class="fas fa-map-pin mr-1" style="color: #1E6BFF;"></i> Marrakech</p>
-            </div>
-          </div>
-
-          <div class="glass-card rounded-2xl p-5 hover-lift flex flex-col items-center justify-between text-center gap-3 w-64 sm:w-72 shrink-0">
-            <div class="partner-logo-box w-full rounded-xl flex items-center justify-center px-4 py-3 overflow-hidden">
-              <img src="partners/restorent la marlette.jpg" data-alt-src="partners/restorent-la-marlette.jpg|partners/restorent la marlette_2.jpg" alt="Logo Restaurant La Marlette"
-                   class="object-contain"
-                   onerror="handlePartnerLogoError(this)" />
-              <span class="hidden text-xs font-bold tracking-wide text-[#8A6D43]">LA MARLETTE</span>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">La Marlette</h3>
-              <p class="text-xs text-[#C2CADB] mt-0.5"><i class="fas fa-map-pin mr-1" style="color: #E0122F;"></i> Resto &amp; Hospitality</p>
-            </div>
-          </div>
-
-          <div class="glass-card rounded-2xl p-5 hover-lift flex flex-col items-center justify-between text-center gap-3 w-64 sm:w-72 shrink-0">
-            <div class="partner-logo-box w-full rounded-xl flex items-center justify-center px-4 py-3 overflow-hidden">
-              <img src="partners/RIAD PARK.png" data-alt-src="partners/RIAD-PARK.png|partners/RIAD PARK_2.png" alt="Logo Marrakech Ryads Parc &amp; Spa"
-                   class="object-contain"
-                   onerror="handlePartnerLogoError(this)" />
-              <span class="hidden text-xs font-bold tracking-wide text-[#0B0B0F]">MARRAKECH RYADS PARC</span>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">Marrakech Ryads Parc</h3>
-              <p class="text-xs text-[#C2CADB] mt-0.5"><i class="fas fa-map-pin mr-1" style="color: #1E6BFF;"></i> Marrakech</p>
-            </div>
-          </div>
-
-          <div class="glass-card rounded-2xl p-5 hover-lift flex flex-col items-center justify-between text-center gap-3 w-64 sm:w-72 shrink-0">
-            <div class="partner-logo-box w-full rounded-xl !bg-[#0D0D0D] flex items-center justify-center px-4 py-3 overflow-hidden">
-              <img src="partners/SAHARA.jpg" data-alt-src="partners/SAHARA_2.jpg" alt="Logo Sahara Hotel Agadir"
-                   class="object-contain"
-                   onerror="handlePartnerLogoError(this)" />
-              <span class="hidden text-xs font-bold tracking-wide text-[#D4B475]">SAHARA HOTEL</span>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">Sahara Hotel</h3>
-              <p class="text-xs text-[#C2CADB] mt-0.5"><i class="fas fa-map-pin mr-1" style="color: #E0122F;"></i> Agadir</p>
-            </div>
-          </div>
-
-          <!-- Set 2: Duplicate Set for Seamless Continuous Loop -->
-          <div aria-hidden="true" class="glass-card rounded-2xl p-5 hover-lift flex flex-col items-center justify-between text-center gap-3 w-64 sm:w-72 shrink-0">
-            <div class="partner-logo-box w-full rounded-xl flex items-center justify-center px-4 py-3 overflow-hidden">
-              <img src="partners/Anezi.png" data-alt-src="partners/Anezi_2.png" alt=""
-                   class="object-contain"
-                   onerror="handlePartnerLogoError(this)" />
-              <span class="hidden text-xs font-bold tracking-wide text-[#0B0B0F]">ANEZI TOWER</span>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">Anezi Tower Hotel</h3>
-              <p class="text-xs text-[#C2CADB] mt-0.5"><i class="fas fa-map-pin mr-1" style="color: #E0122F;"></i> Agadir</p>
-            </div>
-          </div>
-
-          <div aria-hidden="true" class="glass-card rounded-2xl p-5 hover-lift flex flex-col items-center justify-between text-center gap-3 w-64 sm:w-72 shrink-0">
-            <div class="partner-logo-box w-full rounded-xl flex items-center justify-center px-4 py-3 overflow-hidden">
-              <img src="partners/bfk.png" alt=""
-                   class="object-contain"
-                   onerror="handlePartnerLogoError(this)" />
-              <span class="hidden text-xs font-bold tracking-wide text-[#0B0B0F]">BFK</span>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">BFK</h3>
-              <p class="text-xs text-[#C2CADB] mt-0.5"><i class="fas fa-map-pin mr-1" style="color: #1E6BFF;"></i> Maroc</p>
-            </div>
-          </div>
-
-          <div aria-hidden="true" class="glass-card rounded-2xl p-5 hover-lift flex flex-col items-center justify-between text-center gap-3 w-64 sm:w-72 shrink-0">
-            <div class="partner-logo-box w-full rounded-xl flex items-center justify-center px-4 py-3 overflow-hidden">
-              <img src="partners/cesar hotel.jpg" data-alt-src="partners/cesar-hotel.jpg|partners/cesar hotel_2.jpg" alt=""
-                   class="object-contain"
-                   onerror="handlePartnerLogoError(this)" />
-              <span class="hidden text-xs font-bold tracking-wide text-[#0B0B0F]">CESAR RESORT &amp; SPA</span>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">Cesar Resort &amp; Spa</h3>
-              <p class="text-xs text-[#C2CADB] mt-0.5"><i class="fas fa-map-pin mr-1" style="color: #1E6BFF;"></i> Tanger</p>
-            </div>
-          </div>
-
-          <div aria-hidden="true" class="glass-card rounded-2xl p-5 hover-lift flex flex-col items-center justify-between text-center gap-3 w-64 sm:w-72 shrink-0">
-            <div class="partner-logo-box w-full rounded-xl flex items-center justify-center px-4 py-3 overflow-hidden">
-              <img src="partners/ES SAADI.jpg" alt=""
-                   class="object-contain"
-                   onerror="handlePartnerLogoError(this)" />
-              <span class="hidden text-xs font-bold tracking-wide text-[#0B0B0F]">ES SAADI RESORT</span>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">Es Saadi Marrakech Resort</h3>
-              <p class="text-xs text-[#C2CADB] mt-0.5"><i class="fas fa-map-pin mr-1" style="color: #1E6BFF;"></i> Marrakech</p>
-            </div>
-          </div>
-
-          <div aria-hidden="true" class="glass-card rounded-2xl p-5 hover-lift flex flex-col items-center justify-between text-center gap-3 w-64 sm:w-72 shrink-0">
-            <div class="partner-logo-box w-full rounded-xl !bg-[#050507] flex items-center justify-center px-4 py-3 overflow-hidden">
-              <img src="partners/LA RENAISSANCE.png" data-alt-src="partners/LA-RENAISSANCE.png|partners/LA RENAISSANCE_2.png" alt=""
-                   class="object-contain"
-                   onerror="handlePartnerLogoError(this)" />
-              <span class="hidden text-xs font-bold tracking-wide text-[#D4B475]">HOTEL LA RENAISSANCE</span>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">Hôtel La Renaissance</h3>
-              <p class="text-xs text-[#C2CADB] mt-0.5"><i class="fas fa-map-pin mr-1" style="color: #1E6BFF;"></i> Marrakech</p>
-            </div>
-          </div>
-
-          <div aria-hidden="true" class="glass-card rounded-2xl p-5 hover-lift flex flex-col items-center justify-between text-center gap-3 w-64 sm:w-72 shrink-0">
-            <div class="partner-logo-box w-full rounded-xl !bg-[#665649] flex items-center justify-center px-4 py-3 overflow-hidden">
-              <img src="partners/le lido.jpg" data-alt-src="partners/le-lido.jpg|partners/le lido_2.jpg" alt=""
-                   class="object-contain"
-                   onerror="handlePartnerLogoError(this)" />
-              <span class="hidden text-xs font-bold tracking-wide text-white">LE LIDO THALASSO &amp; SPA</span>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">Le Lido Thalasso &amp; Spa</h3>
-              <p class="text-xs text-[#C2CADB] mt-0.5"><i class="fas fa-map-pin mr-1" style="color: #E0122F;"></i> Casablanca</p>
-            </div>
-          </div>
-
-          <div aria-hidden="true" class="glass-card rounded-2xl p-5 hover-lift flex flex-col items-center justify-between text-center gap-3 w-64 sm:w-72 shrink-0">
-            <div class="partner-logo-box w-full rounded-xl flex items-center justify-center px-4 py-3 overflow-hidden">
-              <img src="partners/MOGADOR HOTEL.png" alt=""
-                   class="object-contain"
-                   onerror="handlePartnerLogoError(this)" />
-              <span class="hidden text-xs font-bold tracking-wide text-[#0B0B0F]">MOGADOR HOTELS</span>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">Mogador Hotels &amp; Resorts</h3>
-              <p class="text-xs text-[#C2CADB] mt-0.5"><i class="fas fa-map-pin mr-1" style="color: #1E6BFF;"></i> Marrakech</p>
-            </div>
-          </div>
-
-          <div aria-hidden="true" class="glass-card rounded-2xl p-5 hover-lift flex flex-col items-center justify-between text-center gap-3 w-64 sm:w-72 shrink-0">
-            <div class="partner-logo-box w-full rounded-xl flex items-center justify-center px-4 py-3 overflow-hidden">
-              <img src="partners/restorent la marlette.jpg" data-alt-src="partners/restorent-la-marlette.jpg|partners/restorent la marlette_2.jpg" alt=""
-                   class="object-contain"
-                   onerror="handlePartnerLogoError(this)" />
-              <span class="hidden text-xs font-bold tracking-wide text-[#8A6D43]">LA MARLETTE</span>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">La Marlette</h3>
-              <p class="text-xs text-[#C2CADB] mt-0.5"><i class="fas fa-map-pin mr-1" style="color: #E0122F;"></i> Resto &amp; Hospitality</p>
-            </div>
-          </div>
-
-          <div aria-hidden="true" class="glass-card rounded-2xl p-5 hover-lift flex flex-col items-center justify-between text-center gap-3 w-64 sm:w-72 shrink-0">
-            <div class="partner-logo-box w-full rounded-xl flex items-center justify-center px-4 py-3 overflow-hidden">
-              <img src="partners/RIAD PARK.png" data-alt-src="partners/RIAD-PARK.png|partners/RIAD PARK_2.png" alt=""
-                   class="object-contain"
-                   onerror="handlePartnerLogoError(this)" />
-              <span class="hidden text-xs font-bold tracking-wide text-[#0B0B0F]">MARRAKECH RYADS PARC</span>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">Marrakech Ryads Parc</h3>
-              <p class="text-xs text-[#C2CADB] mt-0.5"><i class="fas fa-map-pin mr-1" style="color: #1E6BFF;"></i> Marrakech</p>
-            </div>
-          </div>
-
-          <div aria-hidden="true" class="glass-card rounded-2xl p-5 hover-lift flex flex-col items-center justify-between text-center gap-3 w-64 sm:w-72 shrink-0">
-            <div class="partner-logo-box w-full rounded-xl !bg-[#0D0D0D] flex items-center justify-center px-4 py-3 overflow-hidden">
-              <img src="partners/SAHARA.jpg" data-alt-src="partners/SAHARA_2.jpg" alt=""
-                   class="object-contain"
-                   onerror="handlePartnerLogoError(this)" />
-              <span class="hidden text-xs font-bold tracking-wide text-[#D4B475]">SAHARA HOTEL</span>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">Sahara Hotel</h3>
-              <p class="text-xs text-[#C2CADB] mt-0.5"><i class="fas fa-map-pin mr-1" style="color: #E0122F;"></i> Agadir</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 text-xs text-[#A8B3C7]">
-        <span>Interventions réalisées dans le cadre du support technique, systèmes hôteliers &amp; infrastructures réseau.</span>
-        <button id="partnersMotionBtn" type="button" aria-pressed="false"
-                class="px-3.5 py-1.5 rounded-lg text-white font-medium bg-[#12121A] hover:bg-[#1E6BFF]/20 border border-[#1E6BFF]/35 transition inline-flex items-center gap-1.5 cursor-pointer">
-          <i id="partnersMotionIcon" class="fas fa-pause text-[11px]" style="color: #1E6BFF;"></i>
+        <button id="partnersMotionBtn" type="button" aria-pressed="false" aria-controls="partnersTrack"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer"
+                style="background: #141B2D; color: #F4F1EA; border: 1px solid rgba(20, 27, 45, 0.25);">
+          <i id="partnersMotionIcon" class="fas fa-pause text-[11px]" style="color: #FF5A4E;"></i>
           <span id="partnersMotionLabel">Pause défilement</span>
         </button>
+      </div>
+
+      <div class="partners-marquee-wrap overflow-hidden relative py-2">
+        <div id="partnersTrack" class="partners-track gap-5">
+          <!-- Set 1 -->
+          <div class="flex gap-5 shrink-0">
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="Logo EXPERIENCES/PALM PLAZA.png" alt="Logo Palm Plaza"
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">Palm Plaza</span>
+              <span class="text-xs text-[#141B2D]/70 mt-0.5">Hôtellerie &amp; Réseau</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="Logo EXPERIENCES/PALM PLAZA_2.png" alt="Logo Palm Plaza Spa"
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-concierge-bell text-2xl hidden" style="color: #FF5A4E;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">Palm Plaza Spa</span>
+              <span class="text-xs text-[#141B2D]/70 mt-0.5">Support PMS / POS</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="Logo EXPERIENCES/logo-pluriel.png" alt="Logo Pluriel Informatique"
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-server text-2xl hidden" style="color: #141B2D;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">Pluriel Informatique</span>
+              <span class="text-xs text-[#141B2D]/70 mt-0.5">Support IT &amp; Systèmes</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="Logo EXPERIENCES/OFPPT.PNG.webp" data-alt-src="Logo EXPERIENCES/OFPPT.png|Logo EXPERIENCES/OFPPT.jpg" alt="Logo OFPPT"
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-graduation-cap text-2xl hidden" style="color: #FF5A4E;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">OFPPT · ISTA &amp; ISIM</span>
+              <span class="text-xs text-[#141B2D]/70 mt-0.5">Sécurité &amp; LAN</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="Logo EXPERIENCES/wNN-y6oF_400x400.jpg" alt="Logo CHU Mohammed VI"
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-hospital text-2xl hidden" style="color: #141B2D;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">CHU Mohammed VI</span>
+              <span class="text-xs text-[#141B2D]/70 mt-0.5">Support &amp; Déploiement</span>
+            </div>
+          </div>
+
+          <!-- Set 2 (Duplicated for seamless infinite marquee loop) -->
+          <div class="flex gap-5 shrink-0" aria-hidden="true">
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="Logo EXPERIENCES/PALM PLAZA.png" alt=""
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">Palm Plaza</span>
+              <span class="text-xs text-[#141B2D]/70 mt-0.5">Hôtellerie &amp; Réseau</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="Logo EXPERIENCES/PALM PLAZA_2.png" alt=""
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-concierge-bell text-2xl hidden" style="color: #FF5A4E;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">Palm Plaza Spa</span>
+              <span class="text-xs text-[#141B2D]/70 mt-0.5">Support PMS / POS</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="Logo EXPERIENCES/logo-pluriel.png" alt=""
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-server text-2xl hidden" style="color: #141B2D;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">Pluriel Informatique</span>
+              <span class="text-xs text-[#141B2D]/70 mt-0.5">Support IT &amp; Systèmes</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="Logo EXPERIENCES/OFPPT.PNG.webp" data-alt-src="Logo EXPERIENCES/OFPPT.png|Logo EXPERIENCES/OFPPT.jpg" alt=""
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-graduation-cap text-2xl hidden" style="color: #FF5A4E;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">OFPPT · ISTA &amp; ISIM</span>
+              <span class="text-xs text-[#141B2D]/70 mt-0.5">Sécurité &amp; LAN</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
+              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
+                <img src="Logo EXPERIENCES/wNN-y6oF_400x400.jpg" alt=""
+                     onerror="handleExperienceLogoError(this)" />
+                <i class="fas fa-hospital text-2xl hidden" style="color: #141B2D;"></i>
+              </div>
+              <span class="text-sm font-bold text-[#141B2D]">CHU Mohammed VI</span>
+              <span class="text-xs text-[#141B2D]/70 mt-0.5">Support &amp; Déploiement</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ===== CONTACT SECTION (#contact) ===== -->
-    <section id="contact" class="py-16 border-t border-[#1E6BFF]/25">
-      <div class="text-center mb-10">
-        <span class="font-semibold text-sm tracking-widest uppercase" style="color: #E0122F;">
-          <i class="fas fa-envelope mr-2"></i> Contact
+    <section id="contact" class="py-16 border-t border-[#141B2D]/15">
+      <div class="text-center mb-12">
+        <span class="font-bold text-sm tracking-widest uppercase" style="color: #FF5A4E;">
+          <i class="fas fa-paper-plane mr-2"></i> Contact
         </span>
-        <h2 class="text-3xl md:text-4xl font-bold mt-2 text-white">Discutons de vos besoins IT</h2>
-        <p class="text-[#C2CADB] mt-3 max-w-xl mx-auto">
-          Disponible pour des opportunités en Support IT, Helpdesk et Réseaux &amp; Systèmes à Marrakech et environs.
+        <h2 class="text-3xl md:text-4xl font-extrabold mt-2 text-[#141B2D]">Restons en Contact</h2>
+        <p class="text-[#141B2D]/75 mt-3 max-w-2xl mx-auto">
+          Disponible pour toute opportunité, intervention technique ou collaboration en réseaux, systèmes et support IT.
         </p>
       </div>
 
-      <div class="glass-card max-w-2xl mx-auto p-8 rounded-3xl text-center">
-        <div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 text-sm">
-          <a href="mailto:abdellahelouadi14@gmail.com"
-             class="px-5 py-3.5 rounded-xl flex items-center justify-center gap-3 transition text-white hover-lift"
-             style="background: rgba(30, 107, 255, 0.18); border: 1px solid rgba(30, 107, 255, 0.45);">
-            <i class="fas fa-envelope text-lg" style="color: #1E6BFF;"></i> abdellahelouadi14@gmail.com
-          </a>
+      <div class="max-w-4xl mx-auto space-y-8">
+        <!-- Direct Contact Card & Copy Buttons -->
+        <div class="glass-card rounded-2xl p-6 sm:p-8 text-center">
+          <div class="flex flex-wrap justify-center gap-4">
+            <a href="mailto:abdellahelouadi14@gmail.com"
+               class="inline-flex items-center gap-3 px-5 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-[#141B2D] transition hover:scale-[1.02]"
+               style="background: rgba(255, 90, 78, 0.12); border: 1px solid rgba(255, 90, 78, 0.35);">
+              <i class="fas fa-envelope text-lg" style="color: #FF5A4E;"></i>
+              <span>abdellahelouadi14@gmail.com</span>
+            </a>
 
-          <a href="tel:+212644905747"
-             class="px-5 py-3.5 rounded-xl flex items-center justify-center gap-3 transition text-white hover-lift"
-             style="background: rgba(224, 18, 47, 0.18); border: 1px solid rgba(224, 18, 47, 0.45);">
-            <i class="fas fa-phone text-lg" style="color: #E0122F;"></i> 0644905747
-          </a>
-        </div>
-
-        <div class="mt-6 text-[#C2CADB] text-sm flex items-center justify-center gap-2">
-          <i class="fas fa-map-pin" style="color: #E0122F;"></i> Marrakech, Maroc
-        </div>
-
-        <div class="mt-6 flex flex-col sm:flex-row gap-3 items-center justify-center">
-          <button id="copyEmailBtn" type="button"
-                  class="px-5 py-3 rounded-xl text-white transition hover-lift flex items-center gap-2 text-sm cursor-pointer"
-                  style="background: #0B0B0F; border: 1px solid rgba(30, 107, 255, 0.45);">
-            <i class="fas fa-copy" style="color: #1E6BFF;"></i> Copier l'email
-          </button>
-
-          <div id="copyStatus" role="status" aria-live="polite" class="text-sm hidden items-center gap-2" style="color: #1E6BFF;">
-            <i class="fas fa-circle-check"></i> Email copié
+            <a href="tel:+212644905747"
+               class="inline-flex items-center gap-3 px-5 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-[#141B2D] transition hover:scale-[1.02]"
+               style="background: #F4F1EA; border: 1px solid rgba(20, 27, 45, 0.20);">
+              <i class="fas fa-phone text-lg" style="color: #FF5A4E;"></i>
+              <span>0644905747</span>
+            </a>
           </div>
+
+          <div class="mt-5 flex items-center justify-center gap-2 text-sm sm:text-base font-semibold text-[#141B2D]/85">
+            <i class="fas fa-map-pin" style="color: #FF5A4E;"></i>
+            <span>Marrakech, Maroc</span>
+          </div>
+
+          <div class="mt-6 flex flex-wrap justify-center gap-4">
+            <button id="copyEmailBtn" type="button" onclick="copyContactInfo('abdellahelouadi14@gmail.com', this)"
+                    class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm font-semibold text-[#F4F1EA] transition hover:brightness-110 cursor-pointer"
+                    style="background: #141B2D;">
+              <i class="fas fa-copy" style="color: #FF5A4E;"></i>
+              <span>Copier l'email</span>
+            </button>
+
+            <button id="copyPhoneBtn" type="button" onclick="copyContactInfo('0644905747', this)"
+                    class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm font-semibold text-[#F4F1EA] transition hover:brightness-110 cursor-pointer"
+                    style="background: #141B2D;">
+              <i class="fas fa-phone" style="color: #FF5A4E;"></i>
+              <span>Copier le numéro</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Contactez-moi! Form Card -->
+        <div class="glass-card rounded-2xl p-6 sm:p-10">
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-center text-[#141B2D] mb-8">
+            Contactez-<span style="color: #FF5A4E;">moi !</span>
+          </h3>
+
+          <form id="contact-form" class="space-y-4" onsubmit="return false;">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <input id="contact-name" type="text" required placeholder="Nom complet"
+                     class="w-full px-4 py-3.5 rounded-xl text-sm text-[#141B2D] placeholder-[#141B2D]/50 bg-[#F4F1EA]/85 border border-[#141B2D]/20 focus:border-[#FF5A4E] focus:bg-white focus:outline-none transition" />
+
+              <input id="contact-email" type="email" required placeholder="Adresse e-mail"
+                     class="w-full px-4 py-3.5 rounded-xl text-sm text-[#141B2D] placeholder-[#141B2D]/50 bg-[#F4F1EA]/85 border border-[#141B2D]/20 focus:border-[#FF5A4E] focus:bg-white focus:outline-none transition" />
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <input id="contact-phone" type="tel" placeholder="Numéro de téléphone"
+                     class="w-full px-4 py-3.5 rounded-xl text-sm text-[#141B2D] placeholder-[#141B2D]/50 bg-[#F4F1EA]/85 border border-[#141B2D]/20 focus:border-[#FF5A4E] focus:bg-white focus:outline-none transition" />
+
+              <input id="contact-subject" type="text" placeholder="Objet de l'e-mail"
+                     class="w-full px-4 py-3.5 rounded-xl text-sm text-[#141B2D] placeholder-[#141B2D]/50 bg-[#F4F1EA]/85 border border-[#141B2D]/20 focus:border-[#FF5A4E] focus:bg-white focus:outline-none transition" />
+            </div>
+
+            <textarea id="contact-message" rows="6" required placeholder="Votre message"
+                      class="w-full px-4 py-3.5 rounded-xl text-sm text-[#141B2D] placeholder-[#141B2D]/50 bg-[#F4F1EA]/85 border border-[#141B2D]/20 focus:border-[#FF5A4E] focus:bg-white focus:outline-none transition resize-y"></textarea>
+
+            <div class="pt-3 grid sm:grid-cols-2 gap-4">
+              <button type="button" onclick="sendContactEmail()"
+                      class="w-full py-3.5 px-6 rounded-full font-bold text-sm sm:text-base text-white flex items-center justify-center gap-2.5 transition hover:brightness-110 cursor-pointer"
+                      style="background: #FF5A4E; box-shadow: 0 10px 24px -6px rgba(255, 90, 78, 0.55);">
+                <i class="fas fa-envelope"></i>
+                <span>Envoyer un e-mail</span>
+              </button>
+
+              <!-- Glowing green WhatsApp CTA preserved as requested -->
+              <button type="button" onclick="sendContactWhatsApp()"
+                      class="w-full py-3.5 px-6 rounded-full font-bold text-sm sm:text-base text-white flex items-center justify-center gap-2.5 transition hover:brightness-110 cursor-pointer"
+                      style="background: #22C55E; box-shadow: 0 0 22px rgba(34, 197, 94, 0.55);">
+                <i class="fab fa-whatsapp text-lg"></i>
+                <span>WhatsApp</span>
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ===== FOOTER ===== -->
-  <footer class="border-t border-[#1E6BFF]/25 bg-[#0B0B0F]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-[#C2CADB]">
-      <div>© 2026 Abdellah Elouadi · Technicien Réseaux &amp; Systèmes | Support IT | Helpdesk</div>
-      <div class="flex gap-5 text-base">
-        <a href="https://github.com/Abdellah-elOU" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-2 hover:text-[#1E6BFF] transition">
-          <i class="fab fa-github"></i>
-        </a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-2 hover:text-[#1E6BFF] transition">
-          <i class="fab fa-linkedin-in"></i>
-        </a>
-        <a href="mailto:abdellahelouadi14@gmail.com" aria-label="Email" class="p-2 hover:text-[#E0122F] transition">
-          <i class="fas fa-envelope"></i>
-        </a>
-      </div>
-    </div>
+  <footer class="border-t border-[#141B2D]/15 py-8 text-center text-sm font-semibold text-[#141B2D]/75">
+    <p>© 2026 Abdellah Elouadi · Tous droits réservés.</p>
   </footer>
 
   <script>
-    // Handle experience organization logos with optional alternate paths and clean icon fallback
-    function handleExperienceLogoError(imgEl) {
-      try {
-        if (!imgEl) return;
-        const alts = (imgEl.dataset.altSrc || '').split('|').filter(Boolean);
-        const tried = Number(imgEl.dataset.triedCount || '0');
-        if (tried < alts.length) {
-          imgEl.dataset.triedCount = String(tried + 1);
-          imgEl.src = alts[tried];
-          return;
-        }
-        imgEl.classList.add('hidden');
-        if (imgEl.nextElementSibling) {
-          imgEl.nextElementSibling.classList.remove('hidden');
-        }
-      } catch (err) {
-        if (imgEl) imgEl.classList.add('hidden');
-      }
-    }
-
-    // Try alternate filename variants inside partners/ before showing text badge
-    function handlePartnerLogoError(imgEl) {
-      try {
-        const alts = (imgEl.dataset.altSrc || '').split('|').filter(Boolean);
-        const tried = Number(imgEl.dataset.triedCount || '0');
-        if (tried < alts.length) {
-          imgEl.dataset.triedCount = String(tried + 1);
-          imgEl.src = alts[tried];
-          return;
-        }
-        imgEl.classList.add('hidden');
-        if (imgEl.nextElementSibling) {
-          imgEl.nextElementSibling.classList.remove('hidden');
-        }
-      } catch (err) {
-        imgEl.classList.add('hidden');
-      }
-    }
-
-    const profilePhotoEl = document.getElementById('profile-photo');
-    if (profilePhotoEl) {
-      profilePhotoEl.addEventListener('error', () => handleProfileImageError(profilePhotoEl));
-      // If the image already failed to load before script execution, trigger fallback now
-      if (profilePhotoEl.complete && profilePhotoEl.naturalWidth === 0) {
-        handleProfileImageError(profilePhotoEl);
-      }
-    }
-
     // Mobile navigation drawer toggle
-    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
-    if (menuBtn && mobileMenu) {
-      menuBtn.addEventListener('click', () => {
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
         try {
           const isHidden = mobileMenu.classList.toggle('hidden');
-          menuBtn.setAttribute('aria-expanded', String(!isHidden));
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
         } catch (err) {
-          console.error('Erreur menu mobile :', err);
+          console.error('Erreur du menu mobile :', err);
         }
       });
-      mobileMenu.querySelectorAll('a').forEach((link) => {
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
         link.addEventListener('click', () => {
           mobileMenu.classList.add('hidden');
-          menuBtn.setAttribute('aria-expanded', 'false');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
         });
       });
     }
 
-    // Copy email button with clipboard API and execCommand fallback
-    const copyEmailBtn = document.getElementById('copyEmailBtn');
-    const copyStatus = document.getElementById('copyStatus');
-    const emailAddress = 'abdellahelouadi14@gmail.com';
-    let copyTimeoutId = null;
-
-    function revealCopyStatus() {
-      if (!copyStatus) return;
-      if (copyTimeoutId) {
-        window.clearTimeout(copyTimeoutId);
-      }
-      copyStatus.classList.remove('hidden');
-      copyStatus.classList.add('inline-flex');
-      copyTimeoutId = window.setTimeout(() => {
-        copyStatus.classList.add('hidden');
-        copyStatus.classList.remove('inline-flex');
-      }, 2500);
-    }
-
+    // Fallback clipboard helper using document.execCommand('copy')
     function copyUsingExecCommand(text) {
       const tempInput = document.createElement('textarea');
       tempInput.value = text;
@@ -1215,26 +1013,42 @@
       return copied;
     }
 
-    if (copyEmailBtn) {
-      copyEmailBtn.addEventListener('click', async () => {
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(emailAddress);
+    // Copy contact value with modern Clipboard API and execCommand fallback
+    async function copyContactInfo(text, btn) {
+      try {
+        const labelSpan = btn ? btn.querySelector('span') : null;
+        const originalText = labelSpan ? labelSpan.textContent : '';
+
+        const revealCopyStatus = () => {
+          if (!labelSpan || !btn) return;
+          labelSpan.textContent = 'Copié !';
+          btn.style.background = '#FF5A4E';
+          setTimeout(() => {
+            labelSpan.textContent = originalText;
+            btn.style.background = '#141B2D';
+          }, 1800);
+        };
+
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
             revealCopyStatus();
-          } else if (copyUsingExecCommand(emailAddress)) {
-            revealCopyStatus();
+          } catch (clipErr) {
+            if (copyUsingExecCommand(text)) {
+              revealCopyStatus();
+            } else {
+              console.error('Erreur lors de la copie :', clipErr);
+            }
           }
-        } catch (err) {
-          if (copyUsingExecCommand(emailAddress)) {
-            revealCopyStatus();
-          } else {
-            console.error('Erreur lors de la copie de l’email :', err);
-          }
+        } else if (copyUsingExecCommand(text)) {
+          revealCopyStatus();
         }
-      });
+      } catch (err) {
+        console.error('Erreur lors de la copie du contact :', err);
+      }
     }
 
-    // Lazy-loaded embedded PDF preview toggle with sandbox check
+    // Lazy-loaded embedded PDF preview toggle with availability check
     const pdfToggleBtn = document.getElementById('pdfToggleBtn');
     const pdfPreviewWrap = document.getElementById('pdfPreviewWrap');
     const pdfFrame = document.getElementById('pdfFrame');
@@ -1246,7 +1060,7 @@
         const res = await fetch(url, { method: 'HEAD' });
         if (!res.ok) return false;
         const contentType = (res.headers.get('content-type') || '').toLowerCase();
-        // If a dev/preview server rewrites unknown paths to HTML index, treat as missing PDF
+        // Treat HTML fallback responses as missing PDF
         if (contentType.includes('text/html')) return false;
         return true;
       } catch (err) {
@@ -1299,17 +1113,49 @@
           partnersMotionBtn.setAttribute('aria-pressed', String(isPaused));
           if (isPaused) {
             partnersMotionIcon.className = 'fas fa-play text-[11px]';
-            partnersMotionIcon.style.color = '#E0122F';
+            partnersMotionIcon.style.color = '#FF5A4E';
             partnersMotionLabel.textContent = 'Reprendre défilement';
           } else {
             partnersMotionIcon.className = 'fas fa-pause text-[11px]';
-            partnersMotionIcon.style.color = '#1E6BFF';
+            partnersMotionIcon.style.color = '#FF5A4E';
             partnersMotionLabel.textContent = 'Pause défilement';
           }
         } catch (err) {
           console.error('Erreur lors du contrôle du défilement des partenaires :', err);
         }
       });
+    }
+
+    // Read contact form values safely
+    function getContactFormData() {
+      const name = (document.getElementById('contact-name')?.value || '').trim();
+      const email = (document.getElementById('contact-email')?.value || '').trim();
+      const phone = (document.getElementById('contact-phone')?.value || '').trim();
+      const subject = (document.getElementById('contact-subject')?.value || '').trim() || 'Contact depuis votre portfolio';
+      const message = (document.getElementById('contact-message')?.value || '').trim();
+      return { name, email, phone, subject, message };
+    }
+
+    // Open mail client with pre-filled details
+    function sendContactEmail() {
+      try {
+        const { name, email, phone, subject, message } = getContactFormData();
+        const body = `Nom : ${name}\nEmail : ${email}\nTéléphone : ${phone}\n\nMessage :\n${message}`;
+        window.location.href = `mailto:abdellahelouadi14@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      } catch (err) {
+        console.error('Erreur lors de la préparation de l’e-mail :', err);
+      }
+    }
+
+    // Open WhatsApp chat with pre-filled details
+    function sendContactWhatsApp() {
+      try {
+        const { name, email, phone, subject, message } = getContactFormData();
+        const text = `Bonjour Abdellah,\n*Nom :* ${name}\n*Email :* ${email}\n*Téléphone :* ${phone}\n*Objet :* ${subject}\n\n*Message :*\n${message}`;
+        window.open(`https://wa.me/212644905747?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+      } catch (err) {
+        console.error('Erreur lors de l’ouverture de WhatsApp :', err);
+      }
     }
   </script>
 </body>
