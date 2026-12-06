@@ -135,7 +135,7 @@ main{position:relative;z-index:1}
 .hero h1{font-size:clamp(2.6rem,6vw,4.3rem);font-weight:700;line-height:1.02}
 .hero h1 .stroke{color:transparent;-webkit-text-stroke:2px var(--navy)}
 .hero h1 .coral{color:var(--coral);position:relative;display:inline-block}
-.hero h1 .coral::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:12px;background:rgba(15,118,110,.22);z-index:-1;border-radius:6px;transform:skewX(-12deg)}
+.hero h1 .coral{position:relative}
 .typed-line{font-size:clamp(1rem,2.4vw,1.3rem);font-weight:700;margin-top:14px;min-height:2em;color:var(--navy)}
 .typed-line .cursor{color:var(--coral);animation:blink 1s steps(1) infinite;font-weight:400}
 .hero p.desc{color:var(--ink);line-height:1.8;margin-top:12px;max-width:34rem}
@@ -241,7 +241,7 @@ section{padding:84px 0}
 .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
 .ar-card{border-right:5px solid var(--coral)}
 .steps{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
-.step-btn{flex:1;min-width:120px;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 10px;cursor:pointer;font-family:inherit;transition:.2s;text-align:center}
+.step-btn{flex:1 1 0;min-width:0;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 10px;cursor:pointer;font-family:inherit;transition:.2s;text-align:center}
 .step-btn b{display:block;font-size:.8rem} .step-btn small{font-size:.68rem;color:var(--ink);font-weight:600}
 .step-btn.on{border-color:var(--coral);background:rgba(15,118,110,.08);box-shadow:0 10px 22px -10px rgba(15,118,110,.4)}
 .step-btn.on b{color:var(--coral-d)}
@@ -272,9 +272,9 @@ section{padding:84px 0}
 @keyframes slide{to{transform:translateX(-50%)}}
 .pt-card{width:225px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 16px;text-align:center;box-shadow:var(--shadow);flex-shrink:0;transition:.25s}
 .pt-card:hover{transform:translateY(-6px) scale(1.02);border-color:var(--coral)}
-.pt-mono{height:74px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;font-size:1.5rem;color:#fff;margin-bottom:12px;letter-spacing:.02em}
-.pt-mono{position:relative;overflow:hidden}
-.pt-mono img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:5px;border-radius:13px;z-index:1}
+.pt-mono{height:74px;border-radius:13px;margin-bottom:12px;position:relative;overflow:hidden;background:#fff}
+.pt-fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;font-size:1.5rem;color:#fff;letter-spacing:.02em}
+.pt-mono img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:5px;z-index:1}
 .pt-card b{font-size:.83rem;display:block;line-height:1.45}
 .pt-card small{font-size:.7rem;color:var(--ink);font-weight:600}
 
@@ -342,6 +342,21 @@ footer .fcoral{color:var(--accent-l)}
   .chip{font-size:.65rem;padding:7px 11px}
   .chip1{top:-14px;left:4px}.chip2{top:34%;right:0}.chip3{bottom:30%;left:0}.chip4{bottom:-14px}
 }
+@media(max-width:560px){
+  .dark{padding:44px 18px !important}
+  .tl-timeline,.timeline{padding-left:26px}
+  .tl-card{padding:18px 16px}
+  .tl-org{gap:10px;align-items:flex-start}
+  .tl-logo{width:46px;height:46px;font-size:1.1rem}
+  .tl-org b{font-size:.95rem;line-height:1.3}
+  .tl-head{gap:8px}
+  .portrait{height:180px}
+  .avatar-card{padding:18px 16px 20px}
+  .mini-term{font-size:.68rem;min-height:110px}
+  .stats{gap:8px}
+  .stat b{font-size:1.2rem}
+  .sec-head h2{font-size:1.5rem}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
   .reveal{opacity:1;transform:none}
@@ -395,11 +410,11 @@ footer .fcoral{color:var(--accent-l)}
         <span class="pill n"><i class="fas fa-network-wired" style="color:var(--coral)"></i> Réseaux & Systèmes</span>
         <span class="pill w"><i class="fas fa-location-dot" style="color:var(--coral)"></i> Marrakech, Maroc</span>
       </div>
-      <h1>Abdellah<br /><span class="stroke">El</span><span class="coral">ouadi</span></h1>
+      <h1>Abdellah<br /><span class="coral">Elouadi</span></h1>
       <div class="typed-line"><span id="typed"></span><span class="cursor">▍</span></div>
       <p class="desc">Professionnel engagé et orienté résultats. J'assure la <strong>continuité opérationnelle</strong> des utilisateurs et des entreprises — sur site comme à distance — au sein d'environnements exigeants : hôpitaux, enseignement, hôtellerie & restauration.</p>
       <div class="hero-contacts">
-        <a href="/cdn-cgi/l/email-protection#82e3e0e6e7eeeee3eae7eeedf7e3e6ebb3b6c2e5efe3ebeeace1edef"><i class="fas fa-envelope"></i> <span class="__cf_email__" data-cfemail="b5d4d7d1d0d9d9d4ddd0d9dac0d4d1dc8481f5d2d8d4dcd99bd6dad8">[email&#160;protected]</span></a>
+        <a class="js-mail" href="#contact" data-u="abdellahelouadi14" data-d="gmail.com"><i class="fas fa-envelope"></i> <span class="js-mail-t">Écrire un e-mail</span></a>
         <a href="tel:+212644905747"><i class="fas fa-phone"></i> 06 44 90 57 47</a>
       </div>
       <div class="hero-cta">
@@ -433,11 +448,9 @@ footer .fcoral{color:var(--accent-l)}
           <span class="pill c" style="font-size:.66rem">pfSense</span>
           <span class="pill n" style="font-size:.66rem;background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)">Active Directory</span>
           <span class="pill n" style="font-size:.66rem;background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)">Synology NAS</span>
+          <span class="pill n" style="font-size:.66rem;background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)"><i class="fas fa-wifi" style="color:var(--accent-l)"></i> LAN · Wi-Fi</span>
+          <span class="pill n" style="font-size:.66rem;background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)"><i class="fas fa-video" style="color:var(--accent-l)"></i> Vidéosurveillance IP</span>
         </div>
-        <span class="chip chip1"><i class="fas fa-wifi"></i> LAN · Wi-Fi déployé</span>
-        <span class="chip chip2"><i class="fas fa-shield-halved"></i> Firewall pfSense</span>
-        <span class="chip chip3"><i class="fas fa-server"></i> Windows · Linux</span>
-        <span class="chip chip4"><i class="fas fa-video"></i> Vidéosurveillance IP</span>
       </div>
     </div>
   </section>
@@ -580,6 +593,11 @@ footer .fcoral{color:var(--accent-l)}
         <div lang="ar" dir="rtl" class="arabic-text" style="font-size:.95rem;color:rgba(20,27,45,.9);display:grid;gap:16px">
           <p>في إطار هندسة البنية التحتية والتخزين الشبكي، يوثّق هذا الدليل العملي جميع مراحل تركيب وتهيئة خادم التخزين <strong>Synology DS223</strong> المزوّد بقرصين <strong>Seagate IronWolf 4 To</strong> — من الإعداد الفيزيائي واكتشاف الجهاز على الشبكة، إلى تثبيت نظام <strong>DSM 7.4</strong> وتأمين حساب المدير.</p>
           <p>يشمل المشروع إنشاء مجموعة تخزين بمصفوفة <strong style="color:var(--coral-d)">RAID 1</strong> لحماية البيانات وتكرارها التلقائي، وتهيئة نظام الملفات <strong style="color:var(--coral-d)">Btrfs</strong> لتوفير مساحة تخزين موثوقة (≈ 3,6 To) جاهزة للاستخدام المؤسسي.</p>
+          <ul class="arabic-text" dir="rtl" style="list-style:none;display:grid;gap:10px;font-size:.9rem;margin-top:4px">
+            <li style="display:flex;gap:9px"><i class="fas fa-circle-check" style="color:var(--coral);margin-top:5px"></i> اكتشاف الجهاز على الشبكة المحلية وتثبيت نظام DSM 7.4</li>
+            <li style="display:flex;gap:9px"><i class="fas fa-circle-check" style="color:var(--coral);margin-top:5px"></i> إنشاء حساب مدير آمن وتفعيل التحديثات التلقائية</li>
+            <li style="display:flex;gap:9px"><i class="fas fa-circle-check" style="color:var(--coral);margin-top:5px"></i> تهيئة مجموعة RAID 1 وvolume Btrfs بسعة ≈ 3,6 تيرابايت</li>
+          </ul>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <span class="pill c arabic-text" style="font-size:.75rem">حماية البيانات</span>
             <span class="pill n arabic-text" style="font-size:.75rem">تكرار تلقائي</span>
@@ -664,7 +682,7 @@ footer .fcoral{color:var(--accent-l)}
     <div class="contact-grid">
       <div class="card reveal" style="text-align:center">
         <div class="direct">
-          <a class="cinfo" href="/cdn-cgi/l/email-protection#f6979492939a9a979e939a998397929fc7c2b6919b979f9ad895999b"><i class="fas fa-envelope"></i> <span class="__cf_email__" data-cfemail="2e4f4c4a4b42424f464b42415b4f4a471f1a6e49434f4742004d4143">[email&#160;protected]</span></a>
+          <a class="cinfo js-mail" href="#contact" data-u="abdellahelouadi14" data-d="gmail.com"><i class="fas fa-envelope"></i> <span class="js-mail-t">Écrire un e-mail</span></a>
           <a class="cinfo" href="tel:+212644905747"><i class="fas fa-phone"></i> 06 44 90 57 47</a>
         </div>
         <div class="loc" style="margin-top:14px"><i class="fas fa-location-dot" style="color:var(--coral)"></i> Marrakech, Maroc · Déplacement & distanciel</div>
@@ -698,8 +716,12 @@ footer .fcoral{color:var(--accent-l)}
 <button id="toTop" aria-label="Haut de page"><i class="fas fa-arrow-up"></i></button>
 <div id="toast"><i class="fas fa-circle-check"></i><span id="toastMsg">Copié !</span></div>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 /* ---------- toast ---------- */
+/* Adresse e-mail assemblée côté navigateur : évite la réécriture Cloudflare « [email protected] » */
+(function(){const a='abdellahelouadi14',b='gmail.com',full=a+'@'+b;
+document.querySelectorAll('.js-mail').forEach(el=>{el.setAttribute('href','mailto:'+full);
+const t=el.querySelector('.js-mail-t');if(t)t.textContent=full;});})();
 let toastT;function toast(m){const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200);}
 
 /* ---------- preloader boot ---------- */
@@ -716,7 +738,7 @@ const tEl=document.getElementById('typed');let ri=0,ci=0,del=false;
 /* ---------- mini terminal ---------- */
 const mt=[["<span class='g'>admin@marrakech</span>:~$ ","ping -c 1 srv-nas.local"],["&nbsp;&nbsp;64 bytes · time=0.8ms · <span class='g'>OK</span>"],["<span class='g'>admin@marrakech</span>:~$ ","<span class='y'>ad</span> query user --new stagiaire"],["&nbsp;&nbsp;user created → OU=Support <span class='g'>✓</span>"],["<span class='g'>admin@marrakech</span>:~$ ","<span class='c'>raid</span> status md0"],["&nbsp;&nbsp;RAID1 [UU] · Btrfs 3.6T <span class='g'>healthy</span> <span class='caret'></span>"]];
 const mEl=document.getElementById('miniTerm');let mi=0;
-function typeMini(){if(mi<mt.length){const[pre,txt]=mt[mi++];const d=document.createElement('div');d.innerHTML=pre;const s=document.createElement('span');s.textContent="";d.appendChild(s);mEl.appendChild(d);let k=0;const plain=txt.replace(/<[^>]+>/g,'');(function ch(){if(k<=plain.length){s.textContent=plain.slice(0,k++);setTimeout(ch,14);}else{d.innerHTML=pre+txt;setTimeout(typeMini,380);}})();}}
+function typeMini(){if(mi<mt.length){const[pre,txt='']=mt[mi++];const d=document.createElement('div');d.innerHTML=pre;const s=document.createElement('span');s.textContent="";d.appendChild(s);mEl.appendChild(d);let k=0;const plain=String(txt||'').replace(/<[^>]+>/g,'');(function ch(){if(k<=plain.length){s.textContent=plain.slice(0,k++);setTimeout(ch,14);}else{d.innerHTML=pre+txt;setTimeout(typeMini,380);}})();}}
 setTimeout(typeMini,900);
 
 /* ---------- network canvas ---------- */
@@ -724,7 +746,7 @@ const cv=document.getElementById('net-canvas'),ctx=cv.getContext('2d');let pts=[
 function sizeCv(){cv.width=innerWidth;cv.height=innerHeight;const n=Math.min(70,Math.floor(innerWidth/22));pts=Array.from({length:n},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}));}
 sizeCv();addEventListener('resize',sizeCv);addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-(function draw(){ctx.clearRect(0,0,cv.width,cv.height);if(!reduced){for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;}for(let i=0;i<pts.length;i++){for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);if(d<150){ctx.strokeStyle=`rgba(15,118,110,${(1-d/150)*.28})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}const dm=Math.hypot(p.x-mx,p.y-my);if(dm<170){ctx.strokeStyle=`rgba(20,27,45,${(1-dm/170)*.35})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mx,my);ctx.stroke();}}ctx.fillStyle='rgba(15,118,110,.55)';for(const p of pts){ctx.beginPath();ctx.arc(p.x,p.y,1.8,0,7);ctx.fill();}requestAnimationFrame(draw);}})();
+(function draw(){ctx.clearRect(0,0,cv.width,cv.height);if(!reduced){for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;}for(let i=0;i<pts.length;i++){for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);if(d<150){ctx.strokeStyle=`rgba(15,118,110,${(1-d/150)*.28})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}const pt=pts[i];const dm=Math.hypot(pt.x-mx,pt.y-my);if(dm<170){ctx.strokeStyle=`rgba(20,27,45,${(1-dm/170)*.35})`;ctx.beginPath();ctx.moveTo(pt.x,pt.y);ctx.lineTo(mx,my);ctx.stroke();}}ctx.fillStyle='rgba(15,118,110,.55)';for(const p of pts){ctx.beginPath();ctx.arc(p.x,p.y,1.8,0,7);ctx.fill();}requestAnimationFrame(draw);}})();
 
 /* ---------- reveal + bars + rings + counters ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
@@ -771,7 +793,7 @@ const partners=[
  ["ES","Es Saadi Marrakech","Palace · Marrakech","linear-gradient(135deg,#4C1D95,#8B5CF6)","partners/ES SAADI.jpg"],
  ["GB","Gray Boutique Hotel","Boutique · Casablanca","linear-gradient(135deg,#1F2937,#9CA3AF)","partners/GRAY Boutique hotel casablanca.jpg"]];
 const mt2=document.getElementById('mtrack');
-function ptHTML([ini,name,sub,bg,img]){return `<div class="pt-card"><div class="pt-mono" style="background:${bg}">${ini}<img src="${img}" alt="Logo ${name.replace(/"/g,'')}" loading="lazy" onerror="this.remove()" /></div><b>${name}</b><small>${sub}</small></div>`;}
+function ptHTML([ini,name,sub,bg,img]){return `<div class="pt-card"><div class="pt-mono"><span class="pt-fb" style="background:${bg}">${ini}</span><img src="${img}" alt="Logo ${name.replace(/"/g,'')}" loading="lazy" onerror="this.remove()" /></div><b>${name}</b><small>${sub}</small></div>`;}
 mt2.innerHTML=partners.map(ptHTML).join('')+partners.map(ptHTML).join('');
 const mBtn=document.getElementById('motionBtn');
 mBtn.onclick=()=>{const p=mt2.classList.toggle('paused');mBtn.setAttribute('aria-pressed',p);document.getElementById('motionIcon').className=p?'fas fa-play':'fas fa-pause';document.getElementById('motionLabel').textContent=p?'Reprendre':'Pause';};
@@ -914,5 +936,5 @@ function printGuide(){
 
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65eda598accc6bd',t:'MTc5NjU5NzQ2Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65eda598accc6bd',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65ef2d46f07c6bd',t:'MTc5NjU5ODQ2NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65ef2d46f07c6bd',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
