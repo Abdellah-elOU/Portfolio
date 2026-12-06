@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Abdellah Elouadi · Technicien Réseaux &amp; Systèmes | Support IT | Helpdesk</title>
-  <!-- Tailwind CSS for responsive layout and utility styling -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Font Awesome 6.5.1 for infrastructure, documentation, and UI icons -->
+  <!-- Font Awesome 6.5.1 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <!-- Google Fonts: Inter for French UI and Noto Sans Arabic for RTL Arabic documentation -->
+  <!-- Google Fonts: Inter & Noto Sans Arabic -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" />
   <style>
-    /* 60-30-10 Color System: #F4F1EA (60% Ivory), #141B2D (30% Dark Navy), #FF5A4E (10% Coral) */
+    /* Système de couleurs 60-30-10 : #F4F1EA (60%), #141B2D (30%), #FF5A4E (10%) */
     :root {
       --bg-base: #F4F1EA;
-      --panel: rgba(255, 255, 255, 0.92);
-      --panel-border: rgba(20, 27, 45, 0.16);
+      --panel: rgba(255, 255, 255, 0.90);
+      --panel-border: rgba(20, 27, 45, 0.14);
       --navy: #141B2D;
       --coral: #FF5A4E;
       --whatsapp: #22C55E;
@@ -27,27 +27,26 @@
 
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 14% 10%, rgba(255, 90, 78, 0.08), transparent 45%),
-                  radial-gradient(circle at 86% 18%, rgba(20, 27, 45, 0.07), transparent 45%),
+      background: radial-gradient(circle at 12% 8%, rgba(255, 90, 78, 0.08), transparent 42%),
+                  radial-gradient(circle at 88% 18%, rgba(20, 27, 45, 0.07), transparent 45%),
                   #F4F1EA;
       color: #141B2D;
     }
 
-    /* Arabic documentation styling with RTL readability */
     .arabic-text {
       font-family: 'Noto Sans Arabic', 'Inter', system-ui, sans-serif;
       line-height: 2;
     }
 
-    /* Elevated surface card on ivory background */
+    /* Cartes vitrées lumineuses */
     .glass-card {
       background: var(--panel);
       backdrop-filter: blur(10px);
       border: 1px solid var(--panel-border);
-      box-shadow: 0 12px 28px -16px rgba(20, 27, 45, 0.14);
+      box-shadow: 0 10px 30px -15px rgba(20, 27, 45, 0.12);
     }
 
-    /* Elevation and coral accent hover transition */
+    /* Effet de survol */
     .hover-lift {
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
       will-change: transform;
@@ -55,80 +54,21 @@
 
     .hover-lift:hover {
       transform: translateY(-5px);
-      box-shadow: 0 20px 38px -14px rgba(20, 27, 45, 0.20);
+      box-shadow: 0 20px 38px -14px rgba(20, 27, 45, 0.18);
       border-color: var(--coral);
     }
 
-    /* Text selection highlight */
     ::selection {
       background: #FF5A4E;
       color: #FFFFFF;
     }
 
-    /* Smooth continuous horizontal marquee for partner logos */
-    @keyframes partners-marquee {
-      0% {
-        transform: translateX(0%);
-      }
-      100% {
-        transform: translateX(-50%);
-      }
-    }
-
-    .partners-track {
-      display: flex;
-      width: max-content;
-      animation: partners-marquee 40s linear infinite;
-      will-change: transform;
-    }
-
-    /* Uniform high-contrast logo frame */
-    .partner-logo-box {
-      background: #FFFFFF;
-      border: 1px solid rgba(20, 27, 45, 0.16);
-      box-shadow: inset 0 0 10px rgba(20, 27, 45, 0.05);
-      height: 6.25rem;
-    }
-
-    .partner-logo-box img {
-      max-height: 4.5rem;
-      max-width: 11rem;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      transition: transform 0.25s ease;
-    }
-
-    /* Prominent, clean framing for rectangular/square hotel badges (Iberostar, La Renaissance, Palm Plaza) */
-    .partner-logo-box--badge {
-      padding: 0.35rem;
-    }
-
-    .partner-logo-box--badge img {
-      width: 100%;
-      height: 100%;
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: cover;
-      border-radius: 0.55rem;
-      image-rendering: -webkit-optimize-contrast;
-      filter: contrast(1.06) saturate(1.06);
-    }
-
-    .glass-card:hover .partner-logo-box img {
-      transform: scale(1.05);
-    }
-
-    .glass-card:hover .partner-logo-box--badge img {
-      transform: scale(1.03);
-    }
-
-    /* Experience organization badge frame */
+    /* Cadres de logos des expériences */
     .exp-logo-box {
       width: 3.5rem;
       height: 3.5rem;
-      background: #FFFFFF;
-      border: 1px solid rgba(20, 27, 45, 0.18);
+      background: #ffffff;
+      border: 1px solid rgba(20, 27, 45, 0.16);
       flex-shrink: 0;
     }
 
@@ -150,7 +90,23 @@
       max-height: 3.85rem;
     }
 
-    /* Pause marquee on hover, focus-within, or manual toggle class */
+    /* Défilement continu horizontal pour le carrousel des partenaires */
+    @keyframes partners-marquee {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .partners-track {
+      display: flex;
+      width: max-content;
+      animation: partners-marquee 34s linear infinite;
+      will-change: transform;
+    }
+
     .partners-marquee-wrap:hover .partners-track,
     .partners-marquee-wrap:focus-within .partners-track,
     .partners-track.paused {
@@ -168,7 +124,7 @@
 </head>
 <body class="antialiased overflow-x-hidden">
 
-  <!-- ===== STICKY HEADER / NAVBAR ===== -->
+  <!-- ===== EN-TÊTE FIXE / NAVBAR ===== -->
   <header class="sticky top-0 z-50 bg-[#F4F1EA]/95 backdrop-blur-md border-b border-[#141B2D]/15">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 gap-4">
@@ -176,8 +132,8 @@
           Abdellah Elouadi<span style="color: #FF5A4E;">.</span>
         </a>
 
-        <!-- Desktop navigation links -->
-        <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-6 text-sm font-semibold text-[#141B2D]/85 whitespace-nowrap">
+        <!-- Navigation Desktop -->
+        <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-6 text-sm font-semibold text-[#141B2D]/80 whitespace-nowrap">
           <a href="#about" class="hover:text-[#FF5A4E] transition">À propos</a>
           <a href="#skills" class="hover:text-[#FF5A4E] transition">Compétences</a>
           <a href="#experience" class="hover:text-[#FF5A4E] transition">Expérience</a>
@@ -195,7 +151,6 @@
             Me contacter
           </a>
 
-          <!-- Mobile drawer toggle button -->
           <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false"
                   class="lg:hidden p-3 rounded-xl text-[#141B2D] hover:text-[#FF5A4E] hover:bg-[#141B2D]/10 transition cursor-pointer">
             <i class="fas fa-bars text-lg"></i>
@@ -203,7 +158,7 @@
         </div>
       </div>
 
-      <!-- Mobile navigation drawer -->
+      <!-- Menu Mobile -->
       <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-[#141B2D]/15 space-y-2 text-sm font-semibold text-[#141B2D]">
         <a href="#about" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-[#FF5A4E]/10 hover:text-[#FF5A4E]">À propos</a>
         <a href="#skills" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-[#FF5A4E]/10 hover:text-[#FF5A4E]">Compétences</a>
@@ -219,20 +174,20 @@
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-    <!-- ===== HERO SECTION (#about) ===== -->
+    <!-- ===== SECTION HERO (#about) ===== -->
     <section id="about" class="py-16 lg:py-24 grid lg:grid-cols-5 gap-10 items-center">
       <div class="lg:col-span-3">
         <div class="flex flex-wrap gap-2.5 mb-4">
-          <span class="text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5"
-                style="background: rgba(255, 90, 78, 0.14); color: #FF5A4E; border: 1px solid rgba(255, 90, 78, 0.35);">
+          <span class="text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1.5"
+                style="background: rgba(255, 90, 78, 0.12); color: #FF5A4E; border: 1px solid rgba(255, 90, 78, 0.35);">
             <i class="fas fa-headset"></i> Support IT &amp; Helpdesk
           </span>
-          <span class="text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5"
-                style="background: rgba(20, 27, 45, 0.08); color: #141B2D; border: 1px solid rgba(20, 27, 45, 0.22);">
+          <span class="text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1.5"
+                style="background: rgba(20, 27, 45, 0.08); color: #141B2D; border: 1px solid rgba(20, 27, 45, 0.20);">
             <i class="fas fa-network-wired"></i> Réseaux &amp; Systèmes
           </span>
-          <span class="text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5"
-                style="background: #FFFFFF; color: #141B2D; border: 1px solid rgba(20, 27, 45, 0.18);">
+          <span class="text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1.5"
+                style="background: #FFFFFF; color: #141B2D; border: 1px solid rgba(20, 27, 45, 0.16);">
             <i class="fas fa-map-pin" style="color: #FF5A4E;"></i> Marrakech, Maroc
           </span>
         </div>
@@ -249,7 +204,7 @@
           Professionnel engagé et orienté résultats, je mets ma rigueur, mon sens de l'écoute et ma réactivité au service de la continuité opérationnelle des utilisateurs et des entreprises. Fort d'expériences concrètes au sein d'environnements exigeants (secteur hospitalier, enseignement et hôtellerie-restauration), j'assure un accompagnement fiable et réactif sur site comme à distance.
         </p>
 
-        <div class="mt-6 flex flex-wrap gap-5 text-sm font-semibold">
+        <div class="mt-6 flex flex-wrap gap-5 text-sm font-medium">
           <a href="mailto:abdellahelouadi14@gmail.com" class="flex items-center gap-2 py-1 text-[#141B2D] hover:text-[#FF5A4E] transition">
             <i class="fas fa-envelope" style="color: #FF5A4E;"></i> abdellahelouadi14@gmail.com
           </a>
@@ -266,31 +221,28 @@
           </a>
 
           <a href="CV_Abdellah_Elouadi.pdf" download
-             class="font-semibold px-7 py-3.5 rounded-xl transition flex items-center gap-2 hover:border-[#FF5A4E]"
+             class="font-semibold px-7 py-3.5 rounded-xl transition flex items-center gap-2 hover:border-[#FF5A4E] hover:text-[#FF5A4E]"
              style="background: #141B2D; color: #F4F1EA; border: 1px solid #141B2D;">
             <i class="fas fa-download" style="color: #FF5A4E;"></i> Télécharger le CV
           </a>
         </div>
       </div>
 
-      <!-- Profile photo with inline SVG fallback -->
+      <!-- Photo de profil avec fallback SVG intégré -->
       <div class="lg:col-span-2 flex justify-center items-center">
         <div class="w-64 h-64 sm:w-72 sm:h-72 rounded-2xl overflow-hidden shadow-2xl flex-shrink-0 hover-lift relative"
              style="border: 4px solid #141B2D; background: #141B2D; box-shadow: 0 20px 40px -15px rgba(20, 27, 45, 0.35);">
           <script>
-            // Define early so inline onerror handlers never hit an uninitialized reference
             function handleProfileImageError(imgEl) {
               try {
-                if (imgEl) {
-                  imgEl.classList.add('hidden');
-                }
+                if (imgEl) imgEl.classList.add('hidden');
                 const fallbackEl = document.getElementById('profile-svg-fallback');
                 if (fallbackEl) {
                   fallbackEl.classList.remove('hidden');
                   fallbackEl.classList.add('flex');
                 }
               } catch (err) {
-                console.error('Erreur lors du chargement de l’avatar de secours :', err);
+                console.error('Erreur avatar :', err);
               }
             }
           </script>
@@ -306,7 +258,7 @@
               <defs>
                 <radialGradient id="heroAvatarBg" cx="50%" cy="35%" r="65%">
                   <stop offset="0%" stop-color="#FF5A4E" stop-opacity="0.30" />
-                  <stop offset="68%" stop-color="#F4F1EA" stop-opacity="0.12" />
+                  <stop offset="68%" stop-color="#F4F1EA" stop-opacity="0.10" />
                   <stop offset="100%" stop-color="#141B2D" stop-opacity="1" />
                 </radialGradient>
               </defs>
@@ -334,7 +286,7 @@
       </div>
 
       <div class="grid md:grid-cols-3 gap-6">
-        <!-- Card 1: Réseaux & Sécurité -->
+        <!-- Carte 1 -->
         <div class="glass-card rounded-2xl p-6 hover-lift">
           <div class="flex items-center gap-3 mb-4">
             <span class="p-2.5 rounded-xl" style="background: rgba(255, 90, 78, 0.14); color: #FF5A4E;">
@@ -362,7 +314,7 @@
           </ul>
         </div>
 
-        <!-- Card 2: Systèmes & Serveurs -->
+        <!-- Carte 2 -->
         <div class="glass-card rounded-2xl p-6 hover-lift">
           <div class="flex items-center gap-3 mb-4">
             <span class="p-2.5 rounded-xl" style="background: #141B2D; color: #F4F1EA;">
@@ -386,7 +338,7 @@
           </ul>
         </div>
 
-        <!-- Card 3: Cloud, Stockage & Support IT -->
+        <!-- Carte 3 -->
         <div class="glass-card rounded-2xl p-6 hover-lift">
           <div class="flex items-center gap-3 mb-4">
             <span class="p-2.5 rounded-xl" style="background: rgba(255, 90, 78, 0.14); color: #FF5A4E;">
@@ -425,38 +377,16 @@
         <h2 class="text-3xl md:text-4xl font-extrabold mt-2 text-[#141B2D]">Parcours Terrain &amp; Support</h2>
       </div>
 
-      <script>
-        // Fallback handler for experience and partner organization logos
-        function handleExperienceLogoError(imgEl) {
-          try {
-            if (!imgEl) return;
-            const altSources = (imgEl.dataset.altSrc || '').split('|').filter(Boolean);
-            const currentIndex = Number(imgEl.dataset.altIndex || '0');
-            if (currentIndex < altSources.length) {
-              imgEl.dataset.altIndex = String(currentIndex + 1);
-              imgEl.src = altSources[currentIndex];
-              return;
-            }
-            imgEl.classList.add('hidden');
-            if (imgEl.nextElementSibling) {
-              imgEl.nextElementSibling.classList.remove('hidden');
-            }
-          } catch (err) {
-            console.error('Erreur logo organisation :', err);
-          }
-        }
-      </script>
-
       <div class="relative pl-6 ml-4 space-y-10" style="border-left: 2px solid rgba(20, 27, 45, 0.25);">
-        <!-- Item 1: Pluriel Informatique et Communication -->
+        <!-- Item 1 -->
         <div class="relative">
           <div class="absolute -left-8 top-1.5 w-4 h-4 rounded-full" style="background: #FF5A4E; border: 3px solid #F4F1EA;"></div>
           <div class="glass-card rounded-2xl p-6 hover-lift">
             <div class="flex flex-wrap justify-between items-start gap-3">
               <div class="flex items-center gap-3.5">
                 <div class="exp-logo-box rounded-xl flex items-center justify-center p-1.5 overflow-hidden">
-                  <img src="Logo EXPERIENCES/logo-pluriel.png" alt="Logo Pluriel Informatique et Communication"
-                       onerror="handleExperienceLogoError(this)" />
+                  <img src="Logo EXPERIENCES/logo-pluriel.png" alt="Logo Pluriel Informatique"
+                       onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
                   <i class="fas fa-building text-lg hidden" style="color: #141B2D;"></i>
                 </div>
                 <div>
@@ -476,15 +406,15 @@
           </div>
         </div>
 
-        <!-- Item 2: ISTA de Textile et Confection Doudiate (OFPPT) -->
+        <!-- Item 2 -->
         <div class="relative">
           <div class="absolute -left-8 top-1.5 w-4 h-4 rounded-full" style="background: #141B2D; border: 3px solid #F4F1EA;"></div>
           <div class="glass-card rounded-2xl p-6 hover-lift">
             <div class="flex flex-wrap justify-between items-start gap-3">
               <div class="flex items-center gap-3.5">
                 <div class="exp-logo-box exp-logo-box--large rounded-xl flex items-center justify-center p-1.5 overflow-hidden">
-                  <img src="Logo EXPERIENCES/OFPPT.PNG.webp" data-alt-src="Logo EXPERIENCES/OFPPT.png|Logo EXPERIENCES/OFPPT.jpg" alt="Logo OFPPT - ISTA Doudiate"
-                       onerror="handleExperienceLogoError(this)" />
+                  <img src="Logo EXPERIENCES/OFPPT.PNG.webp" alt="Logo OFPPT - ISTA Doudiate"
+                       onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
                   <i class="fas fa-network-wired text-xl hidden" style="color: #141B2D;"></i>
                 </div>
                 <div>
@@ -492,7 +422,7 @@
                   <p class="text-sm font-semibold mt-0.5 text-[#141B2D]/75">Stagiaire Infrastructure Réseau · Marrakech</p>
                 </div>
               </div>
-              <span class="text-sm px-3 py-1 rounded-full font-bold"
+              <span class="text-sm px-3 py-1 rounded-full font-semibold"
                     style="background: rgba(255, 90, 78, 0.14); color: #FF5A4E;">Avr. 2025 – Mai 2025</span>
             </div>
             <ul class="mt-4 space-y-1.5 text-sm text-[#141B2D]/85 list-disc list-inside">
@@ -502,15 +432,15 @@
           </div>
         </div>
 
-        <!-- Item 3: Institut Spécialisé Industriel (ISIM) -->
+        <!-- Item 3 -->
         <div class="relative">
           <div class="absolute -left-8 top-1.5 w-4 h-4 rounded-full" style="background: #FF5A4E; border: 3px solid #F4F1EA;"></div>
           <div class="glass-card rounded-2xl p-6 hover-lift">
             <div class="flex flex-wrap justify-between items-start gap-3">
               <div class="flex items-center gap-3.5">
                 <div class="exp-logo-box exp-logo-box--large rounded-xl flex items-center justify-center p-1.5 overflow-hidden">
-                  <img src="Logo EXPERIENCES/OFPPT.PNG.webp" data-alt-src="Logo EXPERIENCES/OFPPT.png|Logo EXPERIENCES/OFPPT.jpg" alt="Logo OFPPT - Institut Spécialisé Industriel (ISIM)"
-                       onerror="handleExperienceLogoError(this)" />
+                  <img src="Logo EXPERIENCES/OFPPT.PNG.webp" alt="Logo OFPPT - ISIM"
+                       onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
                   <i class="fas fa-shield-halved text-2xl hidden" style="color: #141B2D;"></i>
                 </div>
                 <div>
@@ -528,15 +458,15 @@
           </div>
         </div>
 
-        <!-- Item 4: Centre Hospitalier Universitaire Mohammed VI -->
+        <!-- Item 4 -->
         <div class="relative">
           <div class="absolute -left-8 top-1.5 w-4 h-4 rounded-full" style="background: #141B2D; border: 3px solid #F4F1EA;"></div>
           <div class="glass-card rounded-2xl p-6 hover-lift">
             <div class="flex flex-wrap justify-between items-start gap-3">
               <div class="flex items-center gap-3.5">
                 <div class="exp-logo-box exp-logo-box--large rounded-xl flex items-center justify-center p-1.5 overflow-hidden">
-                  <img src="Logo EXPERIENCES/wNN-y6oF_400x400.jpg" data-alt-src="Logo EXPERIENCES/PALM PLAZA.png|Logo EXPERIENCES/PALM PLAZA_2.png" alt="Logo CHU Mohammed VI"
-                       onerror="handleExperienceLogoError(this)" />
+                  <img src="Logo EXPERIENCES/wNN-y6oF_400x400.jpg" alt="Logo CHU Mohammed VI"
+                       onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
                   <i class="fas fa-hospital text-2xl hidden" style="color: #141B2D;"></i>
                 </div>
                 <div>
@@ -544,7 +474,7 @@
                   <p class="text-sm font-semibold mt-0.5 text-[#141B2D]/75">Stagiaire Support Informatique · Marrakech</p>
                 </div>
               </div>
-              <span class="text-sm px-3 py-1 rounded-full font-bold"
+              <span class="text-sm px-3 py-1 rounded-full font-semibold"
                     style="background: rgba(255, 90, 78, 0.14); color: #FF5A4E;">Mars 2024</span>
             </div>
             <ul class="mt-4 space-y-1.5 text-sm text-[#141B2D]/85 list-disc list-inside">
@@ -569,7 +499,7 @@
       </div>
 
       <div class="grid lg:grid-cols-2 gap-6">
-        <!-- French project documentation card -->
+        <!-- Carte française (sans les 4 badges supprimés) -->
         <div class="glass-card rounded-2xl p-6 hover-lift flex flex-col">
           <div class="flex items-center gap-3 mb-4">
             <span class="p-2.5 rounded-xl" style="background: rgba(255, 90, 78, 0.14); color: #FF5A4E;">
@@ -624,7 +554,7 @@
           </div>
         </div>
 
-        <!-- Arabic project documentation card -->
+        <!-- Carte arabe -->
         <div class="glass-card rounded-2xl p-6 hover-lift" style="border-right: 4px solid #FF5A4E;">
           <div class="flex items-center justify-between gap-3 mb-1">
             <h3 class="font-bold text-lg text-[#141B2D] flex items-center gap-2">
@@ -646,60 +576,65 @@
         </div>
       </div>
 
-      <!-- Lazy-loaded embedded PDF preview panel -->
+      <!-- Panneau d'aperçu PDF intégré (extensible) -->
       <div id="pdfPreviewWrap" class="hidden mt-6 glass-card rounded-2xl overflow-hidden border border-[#141B2D]/20">
         <div class="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3" style="background: #141B2D; color: #F4F1EA;">
           <div class="flex items-center gap-2.5 text-sm font-semibold">
             <i class="fas fa-file-pdf" style="color: #FF5A4E;"></i>
-            <span>Aperçu intégré : Installation_Synology_DS223.pdf (29 pages)</span>
+            <span>Aperçu du document : Installation_Synology_DS223.pdf (29 pages)</span>
           </div>
-          <a href="Installation_Synology_DS223.pdf" target="_blank" rel="noopener noreferrer"
-             class="text-xs font-bold px-3 py-1.5 rounded-lg transition hover:brightness-110"
-             style="background: #FF5A4E; color: #FFFFFF;">
-            <i class="fas fa-up-right-from-square mr-1"></i> Ouvrir dans un onglet
-          </a>
+          <div class="flex items-center gap-2">
+            <a href="Installation_Synology_DS223.pdf" target="_blank" rel="noopener noreferrer"
+               class="text-xs font-semibold px-3 py-1.5 rounded-lg transition hover:brightness-110"
+               style="background: #FF5A4E; color: #FFFFFF;">
+              <i class="fas fa-expand mr-1"></i> Plein écran
+            </a>
+            <button id="pdfCloseBtn" type="button"
+                    class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
+              <i class="fas fa-times mr-1"></i> Fermer
+            </button>
+          </div>
         </div>
 
         <div class="bg-[#141B2D]/5 p-4">
-          <iframe id="pdfFrame" data-src="Installation_Synology_DS223.pdf" title="Aperçu du PDF Installation Synology DS223"
-                  class="w-full h-[520px] rounded-xl bg-white border border-[#141B2D]/15"></iframe>
-
-          <div id="pdfFallbackNotice" class="hidden p-6 sm:p-8 bg-white rounded-xl border border-[#141B2D]/15 text-[#141B2D] space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#141B2D]/10 pb-4">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider" style="color: #FF5A4E;">Aperçu hors-ligne / Sommaire du Guide</span>
-                <h4 class="text-xl font-extrabold text-[#141B2D] mt-1">Déploiement &amp; Configuration Synology DS223 (DSM 7.4)</h4>
-                <p class="text-xs text-[#141B2D]/70 mt-1">Le fichier PDF local est accessible directement via le bouton de téléchargement ou d'ouverture.</p>
+          <object data="Installation_Synology_DS223.pdf" type="application/pdf" class="w-full h-[520px] rounded-xl bg-white border border-[#141B2D]/15">
+            <!-- Fallback visuel structuré si le PDF local n'est pas chargé dans l'aperçu -->
+            <div class="p-6 sm:p-8 bg-white rounded-xl border border-[#141B2D]/15 text-[#141B2D] space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#141B2D]/10 pb-4">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider" style="color: #FF5A4E;">Sommaire du Guide Technique</span>
+                  <h4 class="text-xl font-extrabold text-[#141B2D] mt-1">Déploiement &amp; Configuration Synology DS223 (DSM 7.4)</h4>
+                </div>
+                <a href="Installation_Synology_DS223.pdf" download
+                   class="text-xs font-bold px-4 py-2.5 rounded-xl text-white"
+                   style="background: #FF5A4E;">
+                  <i class="fas fa-download mr-1.5"></i> Télécharger le PDF complet
+                </a>
               </div>
-              <a href="Installation_Synology_DS223.pdf" download
-                 class="text-xs font-bold px-4 py-2.5 rounded-xl text-white"
-                 style="background: #FF5A4E;">
-                <i class="fas fa-download mr-1.5"></i> Télécharger le PDF
-              </a>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                <div class="p-4 rounded-xl bg-[#F4F1EA]">
+                  <span class="font-extrabold text-xs" style="color: #FF5A4E;">ÉTAPE 01 · PAGES 1–6</span>
+                  <h5 class="font-bold mt-1">Montage &amp; Détection</h5>
+                  <p class="text-xs text-[#141B2D]/75 mt-1">Installation des 2 disques Seagate IronWolf 4 To et repérage via Web Assistant.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-[#F4F1EA]">
+                  <span class="font-extrabold text-xs" style="color: #FF5A4E;">ÉTAPE 02 · PAGES 7–14</span>
+                  <h5 class="font-bold mt-1">Installation DSM 7.4</h5>
+                  <p class="text-xs text-[#141B2D]/75 mt-1">Téléchargement du système DiskStation Manager et initialisation des disques.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-[#F4F1EA]">
+                  <span class="font-extrabold text-xs" style="color: #FF5A4E;">ÉTAPE 03 · PAGES 15–21</span>
+                  <h5 class="font-bold mt-1">Sécurité &amp; Compte Admin</h5>
+                  <p class="text-xs text-[#141B2D]/75 mt-1">Création du compte administrateur dédié et planification des mises à jour.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-[#F4F1EA]">
+                  <span class="font-extrabold text-xs" style="color: #FF5A4E;">ÉTAPE 04 · PAGES 22–29</span>
+                  <h5 class="font-bold mt-1">Stockage RAID 1 &amp; Btrfs</h5>
+                  <p class="text-xs text-[#141B2D]/75 mt-1">Création du groupe de stockage miroir RAID 1 et du volume partagé Btrfs (3,6 To).</p>
+                </div>
+              </div>
             </div>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-              <div class="p-4 rounded-xl bg-[#F4F1EA]">
-                <span class="font-extrabold text-xs" style="color: #FF5A4E;">ÉTAPE 01 · PAGES 1–6</span>
-                <h5 class="font-bold mt-1">Montage &amp; Détection</h5>
-                <p class="text-xs text-[#141B2D]/75 mt-1">Installation des 2 disques Seagate IronWolf 4 To et repérage via Web Assistant.</p>
-              </div>
-              <div class="p-4 rounded-xl bg-[#F4F1EA]">
-                <span class="font-extrabold text-xs" style="color: #FF5A4E;">ÉTAPE 02 · PAGES 7–14</span>
-                <h5 class="font-bold mt-1">Installation DSM 7.4</h5>
-                <p class="text-xs text-[#141B2D]/75 mt-1">Installation du système DiskStation Manager et initialisation des disques.</p>
-              </div>
-              <div class="p-4 rounded-xl bg-[#F4F1EA]">
-                <span class="font-extrabold text-xs" style="color: #FF5A4E;">ÉTAPE 03 · PAGES 15–21</span>
-                <h5 class="font-bold mt-1">Sécurité &amp; Compte Admin</h5>
-                <p class="text-xs text-[#141B2D]/75 mt-1">Création du compte administrateur dédié et planification des mises à jour.</p>
-              </div>
-              <div class="p-4 rounded-xl bg-[#F4F1EA]">
-                <span class="font-extrabold text-xs" style="color: #FF5A4E;">ÉTAPE 04 · PAGES 22–29</span>
-                <h5 class="font-bold mt-1">Stockage RAID 1 &amp; Btrfs</h5>
-                <p class="text-xs text-[#141B2D]/75 mt-1">Création du groupe de stockage miroir RAID 1 et du volume partagé Btrfs (3,6 To).</p>
-              </div>
-            </div>
-          </div>
+          </object>
         </div>
       </div>
     </section>
@@ -742,7 +677,7 @@
       <div class="grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
         <div class="glass-card rounded-2xl p-6 text-center hover-lift">
           <h3 class="font-bold text-lg text-[#141B2D]">Arabe</h3>
-          <p class="text-sm font-bold mt-1" style="color: #FF5A4E;">Langue maternelle</p>
+          <p class="text-sm font-semibold mt-1" style="color: #FF5A4E;">Langue maternelle</p>
         </div>
         <div class="glass-card rounded-2xl p-6 text-center hover-lift">
           <h3 class="font-bold text-lg text-[#141B2D]">Français</h3>
@@ -755,162 +690,136 @@
       </div>
     </section>
 
-    <!-- ===== PARTENAIRES (#partners) — Continuous Horizontal Marquee ===== -->
+    <!-- ===== PARTENAIRES & ENVIRONNEMENTS (#partners) — Carrousel continu ===== -->
     <section id="partners" class="py-16 border-t border-[#141B2D]/15">
       <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
         <div>
           <span class="font-bold text-sm tracking-widest uppercase" style="color: #FF5A4E;">
             <i class="fas fa-handshake mr-2"></i> Partenaires &amp; Références
           </span>
-          <h2 class="text-3xl md:text-4xl font-extrabold mt-2 text-[#141B2D]">Établissements &amp; Environnements Accompagnés</h2>
+          <h2 class="text-3xl md:text-4xl font-extrabold mt-2 text-[#141B2D]">Environnements &amp; Établissements Accompagnés</h2>
           <p class="text-sm text-[#141B2D]/75 mt-2">
-            Support IT, réseaux, sécurité pfSense, vidéosurveillance IP et systèmes hôteliers / restauration.
+            Interventions support IT, réseaux, PMS/POS et sécurité au sein de structures hôtelières, hospitalières et académiques.
           </p>
         </div>
 
-        <button id="partnersMotionBtn" type="button" aria-pressed="false" aria-controls="partnersTrack"
+        <button id="marqueeToggleBtn" type="button"
                 class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer"
-                style="background: #141B2D; color: #F4F1EA; border: 1px solid rgba(20, 27, 45, 0.25);">
-          <i id="partnersMotionIcon" class="fas fa-pause text-[11px]" style="color: #FF5A4E;"></i>
-          <span id="partnersMotionLabel">Pause défilement</span>
+                style="background: #141B2D; color: #F4F1EA;">
+          <i id="marqueeToggleIcon" class="fas fa-pause" style="color: #FF5A4E;"></i>
+          <span id="marqueeToggleLabel">Pause</span>
         </button>
       </div>
 
-      <div class="partners-marquee-wrap overflow-hidden relative py-2">
+      <!-- Carrousel horizontal continu -->
+      <div class="partners-marquee-wrap relative overflow-hidden rounded-2xl py-4">
         <div id="partnersTrack" class="partners-track gap-5">
-          <!-- Set 1: All 13 partner establishments with full French names -->
-          <div class="flex gap-5 shrink-0">
-            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
-              <div class="partner-logo-box partner-logo-box--badge w-full rounded-xl flex items-center justify-center mb-3 overflow-hidden">
-                <img src="partners/IBEROSTAR.png" alt="Iberostar Hotels & Resorts"
-                     onerror="handleExperienceLogoError(this)" />
-                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
-              </div>
-              <span class="text-sm font-bold text-[#141B2D]">Iberostar Hotels &amp; Resorts</span>
+          <!-- Groupe 1 -->
+          <div class="glass-card rounded-2xl p-5 w-64 shrink-0 flex flex-col justify-between hover-lift">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-3" style="background: rgba(255, 90, 78, 0.14); color: #FF5A4E;">
+              <i class="fas fa-hotel text-lg"></i>
             </div>
-
-            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
-              <div class="partner-logo-box partner-logo-box--badge w-full rounded-xl flex items-center justify-center mb-3 overflow-hidden">
-                <img src="partners/LA RENAISSANCE.png" alt="La Renaissance Hotel"
-                     onerror="handleExperienceLogoError(this)" />
-                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
-              </div>
-              <span class="text-sm font-bold text-[#141B2D]">La Renaissance Hotel</span>
+            <div>
+              <h3 class="font-bold text-[#141B2D]">Hôtels &amp; Resorts 5★</h3>
+              <p class="text-xs text-[#141B2D]/75 mt-1">Support Pluriel PMS/POS, Wi-Fi clients &amp; réseaux locaux.</p>
             </div>
+          </div>
 
-            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
-              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
-                <img src="partners/MOGADOR HOTEL.png" alt="Grand Mogador Hotels"
-                     onerror="handleExperienceLogoError(this)" />
-                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
-              </div>
-              <span class="text-sm font-bold text-[#141B2D]">Grand Mogador Hotels</span>
+          <div class="glass-card rounded-2xl p-5 w-64 shrink-0 flex flex-col justify-between hover-lift">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-3" style="background: #141B2D; color: #F4F1EA;">
+              <i class="fas fa-hospital text-lg"></i>
             </div>
-
-            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
-              <div class="partner-logo-box partner-logo-box--badge w-full rounded-xl flex items-center justify-center mb-3 overflow-hidden">
-                <img src="partners/PALM PLAZA.png" alt="Palm Plaza Hôtel & Spa"
-                     onerror="handleExperienceLogoError(this)" />
-                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
-              </div>
-              <span class="text-sm font-bold text-[#141B2D]">Palm Plaza Hôtel &amp; Spa</span>
+            <div>
+              <h3 class="font-bold text-[#141B2D]">CHU Mohammed VI</h3>
+              <p class="text-xs text-[#141B2D]/75 mt-1">Maintenance de parc informatique &amp; déploiement OS.</p>
             </div>
+          </div>
 
-            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
-              <div class="partner-logo-box partner-logo-box--badge w-full rounded-xl flex items-center justify-center mb-3 overflow-hidden">
-                <img src="partners/IBEROSTAR.png" alt=""
-                     onerror="handleExperienceLogoError(this)" />
-                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
-              </div>
-              <span class="text-sm font-bold text-[#141B2D]">Iberostar Hotels &amp; Resorts</span>
+          <div class="glass-card rounded-2xl p-5 w-64 shrink-0 flex flex-col justify-between hover-lift">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-3" style="background: rgba(255, 90, 78, 0.14); color: #FF5A4E;">
+              <i class="fas fa-utensils text-lg"></i>
             </div>
-
-            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
-              <div class="partner-logo-box partner-logo-box--badge w-full rounded-xl flex items-center justify-center mb-3 overflow-hidden">
-                <img src="partners/LA RENAISSANCE.png" alt=""
-                     onerror="handleExperienceLogoError(this)" />
-                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
-              </div>
-              <span class="text-sm font-bold text-[#141B2D]">La Renaissance Hotel</span>
+            <div>
+              <h3 class="font-bold text-[#141B2D]">Restauration &amp; Points de Vente</h3>
+              <p class="text-xs text-[#141B2D]/75 mt-1">Terminaux POS, imprimantes thermiques &amp; PDA.</p>
             </div>
+          </div>
 
-            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
-              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
-                <img src="partners/MOGADOR HOTEL.png" alt=""
-                     onerror="handleExperienceLogoError(this)" />
-                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
-              </div>
-              <span class="text-sm font-bold text-[#141B2D]">Grand Mogador Hotels</span>
+          <div class="glass-card rounded-2xl p-5 w-64 shrink-0 flex flex-col justify-between hover-lift">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-3" style="background: #141B2D; color: #F4F1EA;">
+              <i class="fas fa-shield-halved text-lg"></i>
             </div>
-
-            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
-              <div class="partner-logo-box partner-logo-box--badge w-full rounded-xl flex items-center justify-center mb-3 overflow-hidden">
-                <img src="partners/PALM PLAZA.png" alt=""
-                     onerror="handleExperienceLogoError(this)" />
-                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
-              </div>
-              <span class="text-sm font-bold text-[#141B2D]">Palm Plaza Hôtel &amp; Spa</span>
+            <div>
+              <h3 class="font-bold text-[#141B2D]">OFPPT · ISIM &amp; ISTA</h3>
+              <p class="text-xs text-[#141B2D]/75 mt-1">Pare-feu pfSense, vidéosurveillance IP &amp; câblage.</p>
             </div>
+          </div>
 
-            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
-              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
-                <img src="partners/RIAD PARK.png" alt=""
-                     onerror="handleExperienceLogoError(this)" />
-                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
-              </div>
-              <span class="text-sm font-bold text-[#141B2D]">Marrakech Riad Park &amp; Spa</span>
+          <div class="glass-card rounded-2xl p-5 w-64 shrink-0 flex flex-col justify-between hover-lift">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-3" style="background: rgba(255, 90, 78, 0.14); color: #FF5A4E;">
+              <i class="fas fa-server text-lg"></i>
             </div>
-
-            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
-              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
-                <img src="partners/SAHARA.jpg" alt=""
-                     onerror="handleExperienceLogoError(this)" />
-                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
-              </div>
-              <span class="text-sm font-bold text-[#141B2D]">Sahara Palace Marrakech</span>
+            <div>
+              <h3 class="font-bold text-[#141B2D]">PME &amp; Entreprises</h3>
+              <p class="text-xs text-[#141B2D]/75 mt-1">Active Directory, Synology NAS &amp; sauvegarde RAID.</p>
             </div>
+          </div>
 
-            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
-              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
-                <img src="partners/bfk.png" alt=""
-                     onerror="handleExperienceLogoError(this)" />
-                <i class="fas fa-utensils text-2xl hidden" style="color: #141B2D;"></i>
-              </div>
-              <span class="text-sm font-bold text-[#141B2D]">Bellydivision Kitchen</span>
+          <!-- Groupe 2 (Duplication pour boucle infinie fluide) -->
+          <div aria-hidden="true" class="glass-card rounded-2xl p-5 w-64 shrink-0 flex flex-col justify-between hover-lift">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-3" style="background: rgba(255, 90, 78, 0.14); color: #FF5A4E;">
+              <i class="fas fa-hotel text-lg"></i>
             </div>
-
-            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
-              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
-                <img src="partners/cesar hotel.jpg" alt=""
-                     onerror="handleExperienceLogoError(this)" />
-                <i class="fas fa-hotel text-2xl hidden" style="color: #141B2D;"></i>
-              </div>
-              <span class="text-sm font-bold text-[#141B2D]">Cesar Resort &amp; Spa</span>
+            <div>
+              <h3 class="font-bold text-[#141B2D]">Hôtels &amp; Resorts 5★</h3>
+              <p class="text-xs text-[#141B2D]/75 mt-1">Support Pluriel PMS/POS, Wi-Fi clients &amp; réseaux locaux.</p>
             </div>
+          </div>
 
-            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
-              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
-                <img src="partners/le lido.jpg" alt=""
-                     onerror="handleExperienceLogoError(this)" />
-                <i class="fas fa-utensils text-2xl hidden" style="color: #141B2D;"></i>
-              </div>
-              <span class="text-sm font-bold text-[#141B2D]">Le Lido Thalasso &amp; Spa</span>
+          <div aria-hidden="true" class="glass-card rounded-2xl p-5 w-64 shrink-0 flex flex-col justify-between hover-lift">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-3" style="background: #141B2D; color: #F4F1EA;">
+              <i class="fas fa-hospital text-lg"></i>
             </div>
+            <div>
+              <h3 class="font-bold text-[#141B2D]">CHU Mohammed VI</h3>
+              <p class="text-xs text-[#141B2D]/75 mt-1">Maintenance de parc informatique &amp; déploiement OS.</p>
+            </div>
+          </div>
 
-            <div class="glass-card rounded-2xl p-4 w-56 hover-lift flex flex-col items-center text-center">
-              <div class="partner-logo-box w-full rounded-xl flex items-center justify-center p-2 mb-3">
-                <img src="partners/restorent la marlette.jpg" alt=""
-                     onerror="handleExperienceLogoError(this)" />
-                <i class="fas fa-utensils text-2xl hidden" style="color: #141B2D;"></i>
-              </div>
-              <span class="text-sm font-bold text-[#141B2D]">La Marlette Café, Restaurant &amp; Boulangerie</span>
+          <div aria-hidden="true" class="glass-card rounded-2xl p-5 w-64 shrink-0 flex flex-col justify-between hover-lift">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-3" style="background: rgba(255, 90, 78, 0.14); color: #FF5A4E;">
+              <i class="fas fa-utensils text-lg"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-[#141B2D]">Restauration &amp; Points de Vente</h3>
+              <p class="text-xs text-[#141B2D]/75 mt-1">Terminaux POS, imprimantes thermiques &amp; PDA.</p>
+            </div>
+          </div>
+
+          <div aria-hidden="true" class="glass-card rounded-2xl p-5 w-64 shrink-0 flex flex-col justify-between hover-lift">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-3" style="background: #141B2D; color: #F4F1EA;">
+              <i class="fas fa-shield-halved text-lg"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-[#141B2D]">OFPPT · ISIM &amp; ISTA</h3>
+              <p class="text-xs text-[#141B2D]/75 mt-1">Pare-feu pfSense, vidéosurveillance IP &amp; câblage.</p>
+            </div>
+          </div>
+
+          <div aria-hidden="true" class="glass-card rounded-2xl p-5 w-64 shrink-0 flex flex-col justify-between hover-lift">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-3" style="background: rgba(255, 90, 78, 0.14); color: #FF5A4E;">
+              <i class="fas fa-server text-lg"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-[#141B2D]">PME &amp; Entreprises</h3>
+              <p class="text-xs text-[#141B2D]/75 mt-1">Active Directory, Synology NAS &amp; sauvegarde RAID.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== CONTACT SECTION (#contact) ===== -->
+    <!-- ===== SECTION CONTACT (#contact) ===== -->
     <section id="contact" class="py-16 border-t border-[#141B2D]/15">
       <div class="text-center mb-12">
         <span class="font-bold text-sm tracking-widest uppercase" style="color: #FF5A4E;">
@@ -923,7 +832,7 @@
       </div>
 
       <div class="max-w-4xl mx-auto space-y-8">
-        <!-- Direct Contact Card & Copy Buttons -->
+        <!-- Carte 1 : Coordonnées directes & Boutons de copie -->
         <div class="glass-card rounded-2xl p-6 sm:p-8 text-center">
           <div class="flex flex-wrap justify-center gap-4">
             <a href="mailto:abdellahelouadi14@gmail.com"
@@ -941,20 +850,20 @@
             </a>
           </div>
 
-          <div class="mt-5 flex items-center justify-center gap-2 text-sm sm:text-base font-semibold text-[#141B2D]/85">
+          <div class="mt-5 flex items-center justify-center gap-2 text-sm sm:text-base font-medium text-[#141B2D]/80">
             <i class="fas fa-map-pin" style="color: #FF5A4E;"></i>
             <span>Marrakech, Maroc</span>
           </div>
 
           <div class="mt-6 flex flex-wrap justify-center gap-4">
-            <button id="copyEmailBtn" type="button" onclick="copyContactInfo('abdellahelouadi14@gmail.com', this)"
+            <button type="button" onclick="copyContactInfo('abdellahelouadi14@gmail.com', this)"
                     class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm font-semibold text-[#F4F1EA] transition hover:brightness-110 cursor-pointer"
                     style="background: #141B2D;">
               <i class="fas fa-copy" style="color: #FF5A4E;"></i>
               <span>Copier l'email</span>
             </button>
 
-            <button id="copyPhoneBtn" type="button" onclick="copyContactInfo('0644905747', this)"
+            <button type="button" onclick="copyContactInfo('0644905747', this)"
                     class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm font-semibold text-[#F4F1EA] transition hover:brightness-110 cursor-pointer"
                     style="background: #141B2D;">
               <i class="fas fa-phone" style="color: #FF5A4E;"></i>
@@ -963,7 +872,7 @@
           </div>
         </div>
 
-        <!-- Contactez-moi! Form Card -->
+        <!-- Carte 2 : Formulaire Contactez-moi ! (Email Coral & WhatsApp Vert Lumineux) -->
         <div class="glass-card rounded-2xl p-6 sm:p-10">
           <h3 class="text-2xl sm:text-3xl font-extrabold text-center text-[#141B2D] mb-8">
             Contactez-<span style="color: #FF5A4E;">moi !</span>
@@ -997,10 +906,9 @@
                 <span>Envoyer un e-mail</span>
               </button>
 
-              <!-- Glowing green WhatsApp button -->
               <button type="button" onclick="sendContactWhatsApp()"
                       class="w-full py-3.5 px-6 rounded-full font-bold text-sm sm:text-base text-white flex items-center justify-center gap-2.5 transition hover:brightness-110 cursor-pointer"
-                      style="background: #22C55E; box-shadow: 0 0 22px rgba(34, 197, 94, 0.55);">
+                      style="background: #22C55E; box-shadow: 0 10px 24px -6px rgba(34, 197, 94, 0.55);">
                 <i class="fab fa-whatsapp text-lg"></i>
                 <span>WhatsApp</span>
               </button>
@@ -1012,24 +920,19 @@
 
   </main>
 
-  <footer class="border-t border-[#141B2D]/15 py-8 text-center text-sm font-semibold text-[#141B2D]/75">
+  <footer class="border-t border-[#141B2D]/15 py-8 text-center text-sm font-medium text-[#141B2D]/75">
     <p>© 2026 Abdellah Elouadi · Tous droits réservés.</p>
   </footer>
 
   <script>
-    // Mobile navigation drawer toggle
+    // Menu mobile réactif
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     if (mobileMenuBtn && mobileMenu) {
       mobileMenuBtn.addEventListener('click', () => {
-        try {
-          const isHidden = mobileMenu.classList.toggle('hidden');
-          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
-        } catch (err) {
-          console.error('Erreur du menu mobile :', err);
-        }
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
       });
-
       document.querySelectorAll('.mobile-nav-link').forEach((link) => {
         link.addEventListener('click', () => {
           mobileMenu.classList.add('hidden');
@@ -1038,168 +941,110 @@
       });
     }
 
-    // Fallback clipboard helper using document.execCommand('copy')
-    function copyUsingExecCommand(text) {
-      const tempInput = document.createElement('textarea');
-      tempInput.value = text;
-      tempInput.setAttribute('readonly', '');
-      tempInput.style.position = 'fixed';
-      tempInput.style.opacity = '0';
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      let copied = false;
-      try {
-        copied = document.execCommand('copy');
-      } catch (err) {
-        copied = false;
-      }
-      document.body.removeChild(tempInput);
-      return copied;
-    }
-
-    // Copy contact value with modern Clipboard API and execCommand fallback
-    async function copyContactInfo(text, btn) {
-      try {
-        const labelSpan = btn ? btn.querySelector('span') : null;
-        const originalText = labelSpan ? labelSpan.textContent : '';
-
-        const revealCopyStatus = () => {
-          if (!labelSpan || !btn) return;
-          labelSpan.textContent = 'Copié !';
-          btn.style.background = '#FF5A4E';
-          setTimeout(() => {
-            labelSpan.textContent = originalText;
-            btn.style.background = '#141B2D';
-          }, 1800);
-        };
-
-        if (navigator.clipboard && window.isSecureContext) {
-          try {
-            await navigator.clipboard.writeText(text);
-            revealCopyStatus();
-          } catch (clipErr) {
-            if (copyUsingExecCommand(text)) {
-              revealCopyStatus();
-            } else {
-              console.error('Erreur lors de la copie :', clipErr);
-            }
-          }
-        } else if (copyUsingExecCommand(text)) {
-          revealCopyStatus();
-        }
-      } catch (err) {
-        console.error('Erreur lors de la copie du contact :', err);
-      }
-    }
-
-    // Lazy-loaded embedded PDF preview toggle with availability check
+    // Aperçu PDF intégré (ouverture / fermeture)
     const pdfToggleBtn = document.getElementById('pdfToggleBtn');
-    const pdfPreviewWrap = document.getElementById('pdfPreviewWrap');
-    const pdfFrame = document.getElementById('pdfFrame');
     const pdfToggleLabel = document.getElementById('pdfToggleLabel');
-    const pdfFallbackNotice = document.getElementById('pdfFallbackNotice');
+    const pdfPreviewWrap = document.getElementById('pdfPreviewWrap');
+    const pdfCloseBtn = document.getElementById('pdfCloseBtn');
 
-    async function checkPdfAvailability(url) {
-      try {
-        const res = await fetch(url, { method: 'HEAD' });
-        if (!res.ok) return false;
-        const contentType = (res.headers.get('content-type') || '').toLowerCase();
-        // Treat HTML fallback responses as missing PDF
-        if (contentType.includes('text/html')) return false;
-        return true;
-      } catch (err) {
-        return false;
+    function setPdfPreviewState(open) {
+      if (!pdfPreviewWrap || !pdfToggleBtn || !pdfToggleLabel) return;
+      pdfPreviewWrap.classList.toggle('hidden', !open);
+      pdfToggleBtn.setAttribute('aria-expanded', String(open));
+      pdfToggleLabel.textContent = open ? 'Masquer l’aperçu' : 'Aperçu intégré';
+      if (open) {
+        pdfPreviewWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }
 
-    if (pdfToggleBtn && pdfPreviewWrap && pdfFrame && pdfToggleLabel) {
-      pdfToggleBtn.addEventListener('click', async () => {
-        try {
-          const isOpen = !pdfPreviewWrap.classList.contains('hidden');
-          if (isOpen) {
-            pdfPreviewWrap.classList.add('hidden');
-            pdfToggleBtn.setAttribute('aria-expanded', 'false');
-            pdfToggleLabel.textContent = 'Aperçu intégré';
-          } else {
-            pdfPreviewWrap.classList.remove('hidden');
-            pdfToggleBtn.setAttribute('aria-expanded', 'true');
-            pdfToggleLabel.textContent = 'Masquer l’aperçu';
-
-            const pdfUrl = 'Installation_Synology_DS223.pdf';
-            const available = await checkPdfAvailability(pdfUrl);
-            if (available) {
-              if (pdfFallbackNotice) pdfFallbackNotice.classList.add('hidden');
-              pdfFrame.classList.remove('hidden');
-              if (!pdfFrame.getAttribute('src') && pdfFrame.dataset.src) {
-                pdfFrame.setAttribute('src', pdfFrame.dataset.src);
-              }
-            } else {
-              pdfFrame.classList.add('hidden');
-              if (pdfFallbackNotice) pdfFallbackNotice.classList.remove('hidden');
-            }
-          }
-        } catch (err) {
-          console.error('Erreur lors de l’ouverture de l’aperçu PDF :', err);
-        }
+    if (pdfToggleBtn) {
+      pdfToggleBtn.addEventListener('click', () => {
+        const isCurrentlyHidden = pdfPreviewWrap.classList.contains('hidden');
+        setPdfPreviewState(isCurrentlyHidden);
       });
     }
 
-    // Partners marquee pause / resume toggle
-    const partnersMotionBtn = document.getElementById('partnersMotionBtn');
+    if (pdfCloseBtn) {
+      pdfCloseBtn.addEventListener('click', () => setPdfPreviewState(false));
+    }
+
+    // Contrôle Pause / Lecture du carrousel des partenaires
+    const marqueeToggleBtn = document.getElementById('marqueeToggleBtn');
+    const marqueeToggleIcon = document.getElementById('marqueeToggleIcon');
+    const marqueeToggleLabel = document.getElementById('marqueeToggleLabel');
     const partnersTrack = document.getElementById('partnersTrack');
-    const partnersMotionIcon = document.getElementById('partnersMotionIcon');
-    const partnersMotionLabel = document.getElementById('partnersMotionLabel');
 
-    if (partnersMotionBtn && partnersTrack && partnersMotionIcon && partnersMotionLabel) {
-      partnersMotionBtn.addEventListener('click', () => {
-        try {
-          const isPaused = partnersTrack.classList.toggle('paused');
-          partnersMotionBtn.setAttribute('aria-pressed', String(isPaused));
-          if (isPaused) {
-            partnersMotionIcon.className = 'fas fa-play text-[11px]';
-            partnersMotionIcon.style.color = '#FF5A4E';
-            partnersMotionLabel.textContent = 'Reprendre défilement';
-          } else {
-            partnersMotionIcon.className = 'fas fa-pause text-[11px]';
-            partnersMotionIcon.style.color = '#FF5A4E';
-            partnersMotionLabel.textContent = 'Pause défilement';
-          }
-        } catch (err) {
-          console.error('Erreur lors du contrôle du défilement des partenaires :', err);
-        }
+    if (marqueeToggleBtn && partnersTrack) {
+      marqueeToggleBtn.addEventListener('click', () => {
+        const isPaused = partnersTrack.classList.toggle('paused');
+        marqueeToggleIcon.className = isPaused ? 'fas fa-play' : 'fas fa-pause';
+        marqueeToggleLabel.textContent = isPaused ? 'Lecture' : 'Pause';
       });
     }
 
-    // Read contact form values safely
+    // Copie de l'email ou du numéro avec retour visuel
+    function copyContactInfo(text, btn) {
+      const labelSpan = btn.querySelector('span');
+      const originalText = labelSpan.textContent;
+
+      const showCopiedFeedback = () => {
+        labelSpan.textContent = 'Copié !';
+        btn.style.background = '#FF5A4E';
+        setTimeout(() => {
+          labelSpan.textContent = originalText;
+          btn.style.background = '#141B2D';
+        }, 1800);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(showCopiedFeedback).catch(() => {
+          fallbackCopyText(text);
+          showCopiedFeedback();
+        });
+      } else {
+        fallbackCopyText(text);
+        showCopiedFeedback();
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.opacity = '0';
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        console.error('Échec de la copie :', err);
+      }
+      document.body.removeChild(textArea);
+    }
+
+    // Récupération des données du formulaire
     function getContactFormData() {
-      const name = (document.getElementById('contact-name')?.value || '').trim();
-      const email = (document.getElementById('contact-email')?.value || '').trim();
-      const phone = (document.getElementById('contact-phone')?.value || '').trim();
-      const subject = (document.getElementById('contact-subject')?.value || '').trim() || 'Contact depuis votre portfolio';
-      const message = (document.getElementById('contact-message')?.value || '').trim();
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const phone = document.getElementById('contact-phone').value.trim();
+      const subject = document.getElementById('contact-subject').value.trim() || 'Contact depuis votre portfolio';
+      const message = document.getElementById('contact-message').value.trim();
       return { name, email, phone, subject, message };
     }
 
-    // Open mail client with pre-filled details
+    // Envoi par E-mail
     function sendContactEmail() {
-      try {
-        const { name, email, phone, subject, message } = getContactFormData();
-        const body = `Nom : ${name}\nEmail : ${email}\nTéléphone : ${phone}\n\nMessage :\n${message}`;
-        window.location.href = `mailto:abdellahelouadi14@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      } catch (err) {
-        console.error('Erreur lors de la préparation de l’e-mail :', err);
-      }
+      const { name, email, phone, subject, message } = getContactFormData();
+      const body = `Nom : ${name}\nEmail : ${email}\nTéléphone : ${phone}\n\nMessage :\n${message}`;
+      window.location.href = `mailto:abdellahelouadi14@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
 
-    // Open WhatsApp chat with pre-filled details
+    // Envoi par WhatsApp
     function sendContactWhatsApp() {
-      try {
-        const { name, email, phone, subject, message } = getContactFormData();
-        const text = `Bonjour Abdellah,\n*Nom :* ${name}\n*Email :* ${email}\n*Téléphone :* ${phone}\n*Objet :* ${subject}\n\n*Message :*\n${message}`;
-        window.open(`https://wa.me/212644905747?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-      } catch (err) {
-        console.error('Erreur lors de l’ouverture de WhatsApp :', err);
-      }
+      const { name, email, phone, subject, message } = getContactFormData();
+      const text = `Bonjour Abdellah,\n*Nom :* ${name}\n*Email :* ${email}\n*Téléphone :* ${phone}\n*Objet :* ${subject}\n\n*Message :*\n${message}`;
+      window.open(`https://wa.me/212644905747?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     }
   </script>
 </body>
