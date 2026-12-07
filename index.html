@@ -304,6 +304,14 @@ footer b{color:#fff} footer .fcoral{color:var(--coral)}
 #toTop{position:fixed;bottom:24px;left:24px;width:50px;height:50px;border-radius:15px;background:var(--navy);color:#fff;border:0;cursor:pointer;font-size:1rem;z-index:90;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow)}
 #toTop.show{opacity:1;pointer-events:auto}
 #toTop:hover{background:var(--coral)}
+/* --- Hero : photo personnelle seule (carte supprimée) --- */
+.avatar-card.photo-only{padding:12px;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(230,225,242,.16);border-radius:26px;box-shadow:0 40px 80px -34px rgba(42,30,59,.75)}
+.photo-only .portrait{height:auto;aspect-ratio:4/5;border-radius:18px;border:0;background:linear-gradient(135deg,#3A2B52,#2A1E3B)}
+.photo-only .portrait::after{background:linear-gradient(to top,rgba(42,30,59,.30) 0%,transparent 30%)}
+.photo-only .portrait-img{object-position:50% 18%}
+.avatar-zone .ring{opacity:.32}
+.avatar-zone .r2{opacity:.2}
+@media(max-width:900px){.photo-only .portrait{aspect-ratio:1/1}.avatar-card.photo-only{max-width:420px;margin:0 auto}}
 #waFloat{position:fixed;bottom:24px;right:24px;width:58px;height:58px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.6rem;z-index:90;box-shadow:0 0 26px rgba(34,197,94,.6);transition:.25s}
 #waFloat:hover{transform:scale(1.1) rotate(6deg)}
 #toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:13px 24px;border-radius:13px;font-size:.86rem;font-weight:600;z-index:150;opacity:0;pointer-events:none;transition:.3s;display:flex;gap:10px;align-items:center;box-shadow:0 18px 40px -12px rgba(0,0,0,.4)}
@@ -425,7 +433,7 @@ footer .fcoral{color:var(--accent-l)}
         <a href="#projects" class="btn btn-ghost magnetic"><i class="fas fa-folder-open" style="color:var(--coral)"></i> Voir le projet NAS</a>
       </div>
       <div class="stats">
-        <div class="stat"><b><span data-count="2">0</span>+</b><small>Ans d'expérience</small></div>
+        <div class="stat"><b><span data-count="1.5" data-dec="1">0</span></b><small>Ans d'expérience</small></div>
         <div class="stat"><b><span data-count="13">0</span></b><small>Établissements</small></div>
         <div class="stat"><b><span data-count="120">0</span>+</b><small>Tickets résolus</small></div>
         <div class="stat"><b><span data-count="99">0</span>%</b><small>Disponibilité</small></div>
@@ -433,25 +441,12 @@ footer .fcoral{color:var(--accent-l)}
     </div>
     <div class="avatar-zone">
       <div class="ring r1"></div><div class="ring r2"></div>
-      <div class="avatar-card" id="tiltCard">
+      <div class="avatar-card photo-only" id="tiltCard">
         <div class="portrait">
           <span class="portrait-mono">AE</span>
-          <img class="portrait-img" src="PHOTO_ABDELLAH_ELOUADI.jpeg" alt="Portrait d'Abdellah Elouadi" onerror="this.remove()" />
+          <img class="portrait-img" src="PHOTO_ABDELLAH_ELOUADI.jpeg" alt="Abdellah Elouadi — Technicien Réseaux &amp; Systèmes" onerror="this.remove()" />
         </div>
-        <div class="avatar-top" style="margin-top:15px">
-          <div>
-            <b>Abdellah Elouadi</b>
-            <small>Technicien Réseaux &amp; Systèmes · Marrakech</small>
-          </div>
-        </div>
-        <div class="mini-term" id="miniTerm"></div>
-        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
-          <span class="pill c" style="font-size:.66rem">pfSense</span>
-          <span class="pill n" style="font-size:.66rem;background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)">Active Directory</span>
-          <span class="pill n" style="font-size:.66rem;background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)">Synology NAS</span>
-          <span class="pill n" style="font-size:.66rem;background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)"><i class="fas fa-wifi" style="color:var(--accent-l)"></i> LAN · Wi-Fi</span>
-          <span class="pill n" style="font-size:.66rem;background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)"><i class="fas fa-video" style="color:var(--accent-l)"></i> Vidéosurveillance IP</span>
-        </div>
+      </div>
       </div>
     </div>
   </section>
@@ -736,12 +731,6 @@ const roles=["Technicien Réseaux & Systèmes","Support IT & Helpdesk","Windows 
 const tEl=document.getElementById('typed');let ri=0,ci=0,del=false;
 (function tick(){const w=roles[ri];tEl.textContent=w.slice(0,ci);if(!del){ci++;if(ci>w.length){del=true;return setTimeout(tick,1600);}}else{ci--;if(ci===0){del=false;ri=(ri+1)%roles.length;}}setTimeout(tick,del?32:62);})();
 
-/* ---------- mini terminal ---------- */
-const mt=[["<span class='g'>admin@marrakech</span>:~$ ","ping -c 1 srv-nas.local"],["&nbsp;&nbsp;64 bytes · time=0.8ms · <span class='g'>OK</span>"],["<span class='g'>admin@marrakech</span>:~$ ","<span class='y'>ad</span> query user --new stagiaire"],["&nbsp;&nbsp;user created → OU=Support <span class='g'>✓</span>"],["<span class='g'>admin@marrakech</span>:~$ ","<span class='c'>raid</span> status md0"],["&nbsp;&nbsp;RAID1 [UU] · Btrfs 3.6T <span class='g'>healthy</span> <span class='caret'></span>"]];
-const mEl=document.getElementById('miniTerm');let mi=0;
-function typeMini(){if(mi<mt.length){const[pre,txt='']=mt[mi++];const d=document.createElement('div');d.innerHTML=pre;const s=document.createElement('span');s.textContent="";d.appendChild(s);mEl.appendChild(d);let k=0;const plain=String(txt||'').replace(/<[^>]+>/g,'');(function ch(){if(k<=plain.length){s.textContent=plain.slice(0,k++);setTimeout(ch,14);}else{d.innerHTML=pre+txt;setTimeout(typeMini,380);}})();}}
-setTimeout(typeMini,900);
-
 /* ---------- network canvas ---------- */
 const cv=document.getElementById('net-canvas'),ctx=cv.getContext('2d');let pts=[],mx=-9e3,my=-9e3;
 function sizeCv(){cv.width=innerWidth;cv.height=innerHeight;const n=Math.min(70,Math.floor(innerWidth/22));pts=Array.from({length:n},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}));}
@@ -757,7 +746,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
   io.unobserve(e.target);}}),{threshold:.18});
 document.querySelectorAll('.reveal,.lang-card').forEach(el=>io.observe(el));
 document.querySelectorAll('.lang-card .ring-fg').forEach(r=>io.observe(r.closest('.lang-card')));
-const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count;let s=null;function step(t){if(!s)s=t;const p=Math.min((t-s)/1400,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);cio.unobserve(el);}),{threshold:.5});
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count,dec=+(el.dataset.dec||0);let s=null;function step(t){if(!s)s=t;const p=Math.min((t-s)/1400,1);const v=end*(1-Math.pow(1-p,3));el.textContent=dec?v.toFixed(dec).replace('.',','):Math.round(v);if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);cio.unobserve(el);}),{threshold:.5});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 
 /* ---------- nav: burger, spy, progress, top ---------- */
@@ -938,5 +927,5 @@ function printGuide(){
 
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6665f6dbb7f4ad8',t:'MTc5NjY3NjMxMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6665f6dbb7f4ad8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
